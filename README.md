@@ -10,7 +10,6 @@ A versão atual implementa seis instruções: transferência da memória para re
 
 A memória de instruções é uma ROM de 256 palavras de 16 bits inicializada diretamente no código VHDL. O programa é executado a partir do endereço zero após a aplicação do reset.
 
-> **Situação do projeto:** os componentes foram integrados, o projeto foi compilado no Quartus e o programa de validação foi executado em simulação funcional no ModelSim e no ambiente de simulação do Quartus.
 
 ---
 
