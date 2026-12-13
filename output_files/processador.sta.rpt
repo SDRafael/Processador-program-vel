@@ -1,0 +1,1665 @@
+TimeQuest Timing Analyzer report for processador
+Sun Dec 13 14:21:15 2026
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. Clocks
+  5. Slow Model Fmax Summary
+  6. Slow Model Setup Summary
+  7. Slow Model Hold Summary
+  8. Slow Model Recovery Summary
+  9. Slow Model Removal Summary
+ 10. Slow Model Minimum Pulse Width Summary
+ 11. Slow Model Setup: 'clk'
+ 12. Slow Model Hold: 'clk'
+ 13. Slow Model Minimum Pulse Width: 'clk'
+ 14. Setup Times
+ 15. Hold Times
+ 16. Clock to Output Times
+ 17. Minimum Clock to Output Times
+ 18. Fast Model Setup Summary
+ 19. Fast Model Hold Summary
+ 20. Fast Model Recovery Summary
+ 21. Fast Model Removal Summary
+ 22. Fast Model Minimum Pulse Width Summary
+ 23. Fast Model Setup: 'clk'
+ 24. Fast Model Hold: 'clk'
+ 25. Fast Model Minimum Pulse Width: 'clk'
+ 26. Setup Times
+ 27. Hold Times
+ 28. Clock to Output Times
+ 29. Minimum Clock to Output Times
+ 30. Multicorner Timing Analysis Summary
+ 31. Setup Times
+ 32. Hold Times
+ 33. Clock to Output Times
+ 34. Minimum Clock to Output Times
+ 35. Setup Transfers
+ 36. Hold Transfers
+ 37. Report TCCS
+ 38. Report RSKM
+ 39. Unconstrained Paths
+ 40. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++----------------------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                                      ;
++--------------------+-------------------------------------------------------------------+
+; Quartus II Version ; Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition ;
+; Revision Name      ; processador                                                       ;
+; Device Family      ; Cyclone II                                                        ;
+; Device Name        ; EP2C35F672C6                                                      ;
+; Timing Models      ; Final                                                             ;
+; Delay Model        ; Combined                                                          ;
+; Rise/Fall Delays   ; Unavailable                                                       ;
++--------------------+-------------------------------------------------------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 12     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                          ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; Clock Name ; Type ; Period ; Frequency  ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; clk        ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { clk } ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+
+
++------------------------------------------------+
+; Slow Model Fmax Summary                        ;
++----------+-----------------+------------+------+
+; Fmax     ; Restricted Fmax ; Clock Name ; Note ;
++----------+-----------------+------------+------+
+; 82.6 MHz ; 82.6 MHz        ; clk        ;      ;
++----------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++---------------------------------+
+; Slow Model Setup Summary        ;
++-------+---------+---------------+
+; Clock ; Slack   ; End Point TNS ;
++-------+---------+---------------+
+; clk   ; -11.106 ; -7351.355     ;
++-------+---------+---------------+
+
+
++-------------------------------+
+; Slow Model Hold Summary       ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; clk   ; 0.531 ; 0.000         ;
++-------+-------+---------------+
+
+
+-------------------------------
+; Slow Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Slow Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Slow Model Minimum Pulse Width Summary ;
++-------+--------+-----------------------+
+; Clock ; Slack  ; End Point TNS         ;
++-------+--------+-----------------------+
+; clk   ; -1.380 ; -1206.380             ;
++-------+--------+-----------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Setup: 'clk'                                                                                                                                     ;
++---------+---------------------------------------------+-------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack   ; From Node                                   ; To Node                       ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++---------+---------------------------------------------+-------------------------------+--------------+-------------+--------------+------------+------------+
+; -11.106 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[15] ; clk          ; clk         ; 1.000        ; -0.009     ; 12.133     ;
+; -11.092 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[15] ; clk          ; clk         ; 1.000        ; -0.009     ; 12.119     ;
+; -11.079 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[15] ; clk          ; clk         ; 1.000        ; -0.009     ; 12.106     ;
+; -11.035 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[14] ; clk          ; clk         ; 1.000        ; -0.009     ; 12.062     ;
+; -11.021 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[14] ; clk          ; clk         ; 1.000        ; -0.009     ; 12.048     ;
+; -11.008 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[14] ; clk          ; clk         ; 1.000        ; -0.009     ; 12.035     ;
+; -10.964 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[13] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.991     ;
+; -10.950 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[13] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.977     ;
+; -10.937 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[13] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.964     ;
+; -10.909 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[15] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.936     ;
+; -10.893 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[12] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.920     ;
+; -10.879 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[12] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.906     ;
+; -10.866 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[12] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.893     ;
+; -10.838 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[14] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.865     ;
+; -10.822 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[11] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.849     ;
+; -10.808 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[11] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.835     ;
+; -10.795 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[11] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.822     ;
+; -10.792 ; instruction_register:IR|instruction_reg[4]  ; program_counter:PC|pc_reg[15] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.819     ;
+; -10.774 ; instruction_register:IR|instruction_reg[9]  ; program_counter:PC|pc_reg[15] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.801     ;
+; -10.767 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[13] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.794     ;
+; -10.751 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[10] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.778     ;
+; -10.737 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[10] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.764     ;
+; -10.724 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[10] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.751     ;
+; -10.721 ; instruction_register:IR|instruction_reg[4]  ; program_counter:PC|pc_reg[14] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.748     ;
+; -10.703 ; instruction_register:IR|instruction_reg[9]  ; program_counter:PC|pc_reg[14] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.730     ;
+; -10.696 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[12] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.723     ;
+; -10.680 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[9]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.707     ;
+; -10.666 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[9]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.693     ;
+; -10.661 ; instruction_register:IR|instruction_reg[8]  ; program_counter:PC|pc_reg[15] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.688     ;
+; -10.653 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[9]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.680     ;
+; -10.650 ; instruction_register:IR|instruction_reg[4]  ; program_counter:PC|pc_reg[13] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.677     ;
+; -10.632 ; instruction_register:IR|instruction_reg[9]  ; program_counter:PC|pc_reg[13] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.659     ;
+; -10.625 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[11] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.652     ;
+; -10.609 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[8]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.636     ;
+; -10.595 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[8]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.622     ;
+; -10.590 ; instruction_register:IR|instruction_reg[8]  ; program_counter:PC|pc_reg[14] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.617     ;
+; -10.582 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[8]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.609     ;
+; -10.579 ; instruction_register:IR|instruction_reg[4]  ; program_counter:PC|pc_reg[12] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.606     ;
+; -10.561 ; instruction_register:IR|instruction_reg[9]  ; program_counter:PC|pc_reg[12] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.588     ;
+; -10.554 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[10] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.581     ;
+; -10.519 ; instruction_register:IR|instruction_reg[8]  ; program_counter:PC|pc_reg[13] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.546     ;
+; -10.508 ; instruction_register:IR|instruction_reg[4]  ; program_counter:PC|pc_reg[11] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.535     ;
+; -10.490 ; instruction_register:IR|instruction_reg[9]  ; program_counter:PC|pc_reg[11] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.517     ;
+; -10.483 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[9]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.510     ;
+; -10.450 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[7]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.477     ;
+; -10.448 ; instruction_register:IR|instruction_reg[8]  ; program_counter:PC|pc_reg[12] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.475     ;
+; -10.437 ; instruction_register:IR|instruction_reg[4]  ; program_counter:PC|pc_reg[10] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.464     ;
+; -10.436 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[7]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.463     ;
+; -10.423 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[7]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.450     ;
+; -10.421 ; instruction_register:IR|instruction_reg[5]  ; program_counter:PC|pc_reg[15] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.448     ;
+; -10.419 ; instruction_register:IR|instruction_reg[9]  ; program_counter:PC|pc_reg[10] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.446     ;
+; -10.412 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[8]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.439     ;
+; -10.379 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[6]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.406     ;
+; -10.377 ; instruction_register:IR|instruction_reg[8]  ; program_counter:PC|pc_reg[11] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.404     ;
+; -10.366 ; instruction_register:IR|instruction_reg[4]  ; program_counter:PC|pc_reg[9]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.393     ;
+; -10.365 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[6]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.392     ;
+; -10.352 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[6]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.379     ;
+; -10.350 ; instruction_register:IR|instruction_reg[5]  ; program_counter:PC|pc_reg[14] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.377     ;
+; -10.348 ; instruction_register:IR|instruction_reg[9]  ; program_counter:PC|pc_reg[9]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.375     ;
+; -10.308 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[5]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.335     ;
+; -10.306 ; instruction_register:IR|instruction_reg[8]  ; program_counter:PC|pc_reg[10] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.333     ;
+; -10.295 ; instruction_register:IR|instruction_reg[4]  ; program_counter:PC|pc_reg[8]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.322     ;
+; -10.294 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[5]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.321     ;
+; -10.281 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[5]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.308     ;
+; -10.279 ; instruction_register:IR|instruction_reg[5]  ; program_counter:PC|pc_reg[13] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.306     ;
+; -10.277 ; instruction_register:IR|instruction_reg[9]  ; program_counter:PC|pc_reg[8]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.304     ;
+; -10.267 ; instruction_register:IR|instruction_reg[1]  ; program_counter:PC|pc_reg[15] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.294     ;
+; -10.253 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[7]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.280     ;
+; -10.237 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[4]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.264     ;
+; -10.235 ; instruction_register:IR|instruction_reg[8]  ; program_counter:PC|pc_reg[9]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.262     ;
+; -10.223 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[4]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.250     ;
+; -10.210 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[4]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.237     ;
+; -10.208 ; instruction_register:IR|instruction_reg[5]  ; program_counter:PC|pc_reg[12] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.235     ;
+; -10.196 ; instruction_register:IR|instruction_reg[1]  ; program_counter:PC|pc_reg[14] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.223     ;
+; -10.182 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[6]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.209     ;
+; -10.166 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[3]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.193     ;
+; -10.164 ; instruction_register:IR|instruction_reg[8]  ; program_counter:PC|pc_reg[8]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.191     ;
+; -10.152 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[3]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.179     ;
+; -10.147 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[1]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.174     ;
+; -10.147 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[2]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.174     ;
+; -10.147 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[0]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.174     ;
+; -10.139 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[3]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.166     ;
+; -10.137 ; instruction_register:IR|instruction_reg[5]  ; program_counter:PC|pc_reg[11] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.164     ;
+; -10.136 ; instruction_register:IR|instruction_reg[4]  ; program_counter:PC|pc_reg[7]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.163     ;
+; -10.133 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[1]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.160     ;
+; -10.133 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[2]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.160     ;
+; -10.133 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[0]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.160     ;
+; -10.125 ; instruction_register:IR|instruction_reg[1]  ; program_counter:PC|pc_reg[13] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.152     ;
+; -10.120 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[1]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.147     ;
+; -10.120 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[2]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.147     ;
+; -10.120 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[0]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.147     ;
+; -10.118 ; instruction_register:IR|instruction_reg[9]  ; program_counter:PC|pc_reg[7]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.145     ;
+; -10.111 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[5]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.138     ;
+; -10.066 ; instruction_register:IR|instruction_reg[5]  ; program_counter:PC|pc_reg[10] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.093     ;
+; -10.065 ; instruction_register:IR|instruction_reg[4]  ; program_counter:PC|pc_reg[6]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.092     ;
+; -10.054 ; instruction_register:IR|instruction_reg[1]  ; program_counter:PC|pc_reg[12] ; clk          ; clk         ; 1.000        ; -0.009     ; 11.081     ;
+; -10.047 ; instruction_register:IR|instruction_reg[9]  ; program_counter:PC|pc_reg[6]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.074     ;
+; -10.040 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[4]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.067     ;
+; -10.005 ; instruction_register:IR|instruction_reg[8]  ; program_counter:PC|pc_reg[7]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.032     ;
+; -9.995  ; instruction_register:IR|instruction_reg[5]  ; program_counter:PC|pc_reg[9]  ; clk          ; clk         ; 1.000        ; -0.009     ; 11.022     ;
++---------+---------------------------------------------+-------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Hold: 'clk'                                                                                                                                                     ;
++-------+----------------------------------------------+-----------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                    ; To Node                                       ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+----------------------------------------------+-----------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.531 ; program_counter:PC|pc_reg[15]                ; program_counter:PC|pc_reg[15]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.797      ;
+; 0.540 ; control_fsm:FSM|current_state.DECODE         ; control_fsm:FSM|current_state.LOAD_REQ        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.806      ;
+; 0.541 ; control_fsm:FSM|current_state.DECODE         ; control_fsm:FSM|current_state.FETCH           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.807      ;
+; 0.667 ; control_fsm:FSM|current_state.FETCH          ; control_fsm:FSM|current_state.DECODE          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.933      ;
+; 0.795 ; program_counter:PC|pc_reg[7]                 ; program_counter:PC|pc_reg[7]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.061      ;
+; 0.801 ; program_counter:PC|pc_reg[9]                 ; program_counter:PC|pc_reg[9]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.067      ;
+; 0.802 ; program_counter:PC|pc_reg[11]                ; program_counter:PC|pc_reg[11]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.068      ;
+; 0.806 ; program_counter:PC|pc_reg[13]                ; program_counter:PC|pc_reg[13]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.072      ;
+; 0.806 ; program_counter:PC|pc_reg[14]                ; program_counter:PC|pc_reg[14]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.072      ;
+; 0.835 ; program_counter:PC|pc_reg[6]                 ; program_counter:PC|pc_reg[6]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.101      ;
+; 0.835 ; program_counter:PC|pc_reg[3]                 ; program_counter:PC|pc_reg[3]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.101      ;
+; 0.838 ; program_counter:PC|pc_reg[8]                 ; program_counter:PC|pc_reg[8]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.104      ;
+; 0.838 ; program_counter:PC|pc_reg[10]                ; program_counter:PC|pc_reg[10]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.104      ;
+; 0.838 ; program_counter:PC|pc_reg[12]                ; program_counter:PC|pc_reg[12]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.104      ;
+; 0.911 ; datapath:DP|register_file:RF|registers[5][4] ; datapath:DP|data_memory:DM|ram~1405           ; clk          ; clk         ; 0.000        ; 0.000      ; 1.177      ;
+; 0.919 ; datapath:DP|register_file:RF|registers[5][5] ; datapath:DP|data_memory:DM|ram~1406           ; clk          ; clk         ; 0.000        ; 0.000      ; 1.185      ;
+; 0.974 ; program_counter:PC|pc_reg[5]                 ; program_counter:PC|pc_reg[5]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.240      ;
+; 1.021 ; program_counter:PC|pc_reg[1]                 ; program_counter:PC|pc_reg[1]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.287      ;
+; 1.040 ; control_fsm:FSM|current_state.DECODE         ; control_fsm:FSM|current_state.STORE           ; clk          ; clk         ; 0.000        ; -0.007     ; 1.299      ;
+; 1.043 ; program_counter:PC|pc_reg[0]                 ; instruction_register:IR|instruction_reg[5]    ; clk          ; clk         ; 0.000        ; 0.009      ; 1.318      ;
+; 1.045 ; control_fsm:FSM|current_state.DECODE         ; control_fsm:FSM|current_state.EXEC_IMM        ; clk          ; clk         ; 0.000        ; -0.007     ; 1.304      ;
+; 1.047 ; program_counter:PC|pc_reg[0]                 ; instruction_register:IR|instruction_reg[4]    ; clk          ; clk         ; 0.000        ; 0.009      ; 1.322      ;
+; 1.065 ; control_fsm:FSM|current_state.DECODE         ; control_fsm:FSM|current_state.EXEC_ALU        ; clk          ; clk         ; 0.000        ; -0.007     ; 1.324      ;
+; 1.069 ; control_fsm:FSM|current_state.DECODE         ; control_fsm:FSM|current_state.JMPZ            ; clk          ; clk         ; 0.000        ; -0.007     ; 1.328      ;
+; 1.129 ; control_fsm:FSM|current_state.LOAD_REQ       ; control_fsm:FSM|current_state.LOAD_WB         ; clk          ; clk         ; 0.000        ; -0.007     ; 1.388      ;
+; 1.149 ; control_fsm:FSM|current_state.LOAD_REQ       ; control_fsm:FSM|current_state.FETCH           ; clk          ; clk         ; 0.000        ; 0.000      ; 1.415      ;
+; 1.184 ; program_counter:PC|pc_reg[9]                 ; program_counter:PC|pc_reg[10]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.450      ;
+; 1.185 ; program_counter:PC|pc_reg[11]                ; program_counter:PC|pc_reg[12]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.451      ;
+; 1.189 ; program_counter:PC|pc_reg[14]                ; program_counter:PC|pc_reg[15]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.455      ;
+; 1.189 ; program_counter:PC|pc_reg[13]                ; program_counter:PC|pc_reg[14]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.455      ;
+; 1.202 ; datapath:DP|register_file:RF|registers[2][2] ; datapath:DP|data_memory:DM|ram~1403           ; clk          ; clk         ; 0.000        ; -0.005     ; 1.463      ;
+; 1.221 ; program_counter:PC|pc_reg[3]                 ; program_counter:PC|pc_reg[4]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.487      ;
+; 1.221 ; program_counter:PC|pc_reg[6]                 ; program_counter:PC|pc_reg[7]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.487      ;
+; 1.224 ; program_counter:PC|pc_reg[8]                 ; program_counter:PC|pc_reg[9]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.490      ;
+; 1.224 ; program_counter:PC|pc_reg[10]                ; program_counter:PC|pc_reg[11]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.490      ;
+; 1.224 ; program_counter:PC|pc_reg[12]                ; program_counter:PC|pc_reg[13]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.490      ;
+; 1.254 ; program_counter:PC|pc_reg[0]                 ; program_counter:PC|pc_reg[0]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.520      ;
+; 1.255 ; program_counter:PC|pc_reg[9]                 ; program_counter:PC|pc_reg[11]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.521      ;
+; 1.256 ; program_counter:PC|pc_reg[4]                 ; program_counter:PC|pc_reg[4]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.522      ;
+; 1.256 ; program_counter:PC|pc_reg[11]                ; program_counter:PC|pc_reg[13]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.522      ;
+; 1.260 ; program_counter:PC|pc_reg[13]                ; program_counter:PC|pc_reg[15]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.526      ;
+; 1.270 ; program_counter:PC|pc_reg[7]                 ; program_counter:PC|pc_reg[8]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.536      ;
+; 1.292 ; program_counter:PC|pc_reg[3]                 ; program_counter:PC|pc_reg[5]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.558      ;
+; 1.295 ; program_counter:PC|pc_reg[8]                 ; program_counter:PC|pc_reg[10]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.561      ;
+; 1.295 ; program_counter:PC|pc_reg[10]                ; program_counter:PC|pc_reg[12]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.561      ;
+; 1.295 ; program_counter:PC|pc_reg[12]                ; program_counter:PC|pc_reg[14]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.561      ;
+; 1.320 ; datapath:DP|register_file:RF|registers[7][2] ; datapath:DP|data_memory:DM|ram~1403           ; clk          ; clk         ; 0.000        ; 0.000      ; 1.586      ;
+; 1.326 ; program_counter:PC|pc_reg[9]                 ; program_counter:PC|pc_reg[12]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.592      ;
+; 1.327 ; program_counter:PC|pc_reg[11]                ; program_counter:PC|pc_reg[14]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.593      ;
+; 1.336 ; datapath:DP|register_file:RF|registers[5][3] ; datapath:DP|data_memory:DM|ram~1404           ; clk          ; clk         ; 0.000        ; 0.000      ; 1.602      ;
+; 1.341 ; program_counter:PC|pc_reg[7]                 ; program_counter:PC|pc_reg[9]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.607      ;
+; 1.343 ; program_counter:PC|pc_reg[7]                 ; instruction_register:IR|instruction_reg[15]   ; clk          ; clk         ; 0.000        ; 0.009      ; 1.618      ;
+; 1.361 ; program_counter:PC|pc_reg[5]                 ; program_counter:PC|pc_reg[6]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.627      ;
+; 1.363 ; program_counter:PC|pc_reg[3]                 ; program_counter:PC|pc_reg[6]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.629      ;
+; 1.366 ; program_counter:PC|pc_reg[8]                 ; program_counter:PC|pc_reg[11]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.632      ;
+; 1.366 ; program_counter:PC|pc_reg[10]                ; program_counter:PC|pc_reg[13]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.632      ;
+; 1.366 ; program_counter:PC|pc_reg[12]                ; program_counter:PC|pc_reg[15]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.632      ;
+; 1.378 ; program_counter:PC|pc_reg[6]                 ; instruction_register:IR|instruction_reg[15]   ; clk          ; clk         ; 0.000        ; 0.009      ; 1.653      ;
+; 1.380 ; program_counter:PC|pc_reg[6]                 ; program_counter:PC|pc_reg[8]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.646      ;
+; 1.397 ; program_counter:PC|pc_reg[9]                 ; program_counter:PC|pc_reg[13]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.663      ;
+; 1.398 ; program_counter:PC|pc_reg[11]                ; program_counter:PC|pc_reg[15]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.664      ;
+; 1.407 ; program_counter:PC|pc_reg[1]                 ; program_counter:PC|pc_reg[2]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.673      ;
+; 1.412 ; program_counter:PC|pc_reg[7]                 ; program_counter:PC|pc_reg[10]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.678      ;
+; 1.432 ; program_counter:PC|pc_reg[5]                 ; program_counter:PC|pc_reg[7]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.698      ;
+; 1.434 ; program_counter:PC|pc_reg[3]                 ; program_counter:PC|pc_reg[7]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.700      ;
+; 1.437 ; program_counter:PC|pc_reg[8]                 ; program_counter:PC|pc_reg[12]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.703      ;
+; 1.437 ; program_counter:PC|pc_reg[10]                ; program_counter:PC|pc_reg[14]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.703      ;
+; 1.451 ; program_counter:PC|pc_reg[6]                 ; program_counter:PC|pc_reg[9]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.717      ;
+; 1.467 ; control_fsm:FSM|current_state.FETCH          ; control_fsm:FSM|current_state.FETCH           ; clk          ; clk         ; 0.000        ; 0.000      ; 1.733      ;
+; 1.468 ; program_counter:PC|pc_reg[9]                 ; program_counter:PC|pc_reg[14]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.734      ;
+; 1.474 ; control_fsm:FSM|current_state.FETCH          ; instruction_register:IR|instruction_reg[3]    ; clk          ; clk         ; 0.000        ; 0.000      ; 1.740      ;
+; 1.474 ; control_fsm:FSM|current_state.FETCH          ; instruction_register:IR|instruction_reg[2]    ; clk          ; clk         ; 0.000        ; 0.000      ; 1.740      ;
+; 1.478 ; program_counter:PC|pc_reg[1]                 ; program_counter:PC|pc_reg[3]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.744      ;
+; 1.481 ; instruction_register:IR|instruction_reg[14]  ; control_fsm:FSM|current_state.STORE           ; clk          ; clk         ; 0.000        ; -0.005     ; 1.742      ;
+; 1.483 ; program_counter:PC|pc_reg[7]                 ; program_counter:PC|pc_reg[11]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.749      ;
+; 1.508 ; program_counter:PC|pc_reg[8]                 ; program_counter:PC|pc_reg[13]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.774      ;
+; 1.508 ; program_counter:PC|pc_reg[10]                ; program_counter:PC|pc_reg[15]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.774      ;
+; 1.513 ; datapath:DP|register_file:RF|registers[2][4] ; datapath:DP|data_memory:DM|ram~1405           ; clk          ; clk         ; 0.000        ; -0.015     ; 1.764      ;
+; 1.522 ; program_counter:PC|pc_reg[6]                 ; program_counter:PC|pc_reg[10]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.788      ;
+; 1.539 ; program_counter:PC|pc_reg[9]                 ; program_counter:PC|pc_reg[15]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.805      ;
+; 1.545 ; datapath:DP|register_file:RF|registers[5][2] ; datapath:DP|data_memory:DM|ram~1403           ; clk          ; clk         ; 0.000        ; 0.002      ; 1.813      ;
+; 1.547 ; program_counter:PC|pc_reg[3]                 ; instruction_register:IR|instruction_reg[15]   ; clk          ; clk         ; 0.000        ; 0.009      ; 1.822      ;
+; 1.549 ; program_counter:PC|pc_reg[1]                 ; program_counter:PC|pc_reg[4]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.815      ;
+; 1.554 ; program_counter:PC|pc_reg[7]                 ; program_counter:PC|pc_reg[12]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.820      ;
+; 1.569 ; program_counter:PC|pc_reg[1]                 ; instruction_register:IR|instruction_reg[2]    ; clk          ; clk         ; 0.000        ; 0.011      ; 1.846      ;
+; 1.579 ; datapath:DP|data_memory:DM|data_out_reg[15]  ; datapath:DP|register_file:RF|registers[6][15] ; clk          ; clk         ; 0.000        ; 0.021      ; 1.866      ;
+; 1.579 ; program_counter:PC|pc_reg[8]                 ; program_counter:PC|pc_reg[14]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.845      ;
+; 1.591 ; program_counter:PC|pc_reg[5]                 ; program_counter:PC|pc_reg[8]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.857      ;
+; 1.593 ; program_counter:PC|pc_reg[6]                 ; program_counter:PC|pc_reg[11]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 1.859      ;
+; 1.593 ; program_counter:PC|pc_reg[3]                 ; program_counter:PC|pc_reg[8]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.859      ;
+; 1.606 ; program_counter:PC|pc_reg[1]                 ; instruction_register:IR|instruction_reg[5]    ; clk          ; clk         ; 0.000        ; 0.009      ; 1.881      ;
+; 1.607 ; datapath:DP|register_file:RF|registers[2][5] ; datapath:DP|data_memory:DM|ram~1406           ; clk          ; clk         ; 0.000        ; -0.026     ; 1.847      ;
+; 1.608 ; program_counter:PC|pc_reg[1]                 ; instruction_register:IR|instruction_reg[4]    ; clk          ; clk         ; 0.000        ; 0.009      ; 1.883      ;
+; 1.610 ; program_counter:PC|pc_reg[3]                 ; instruction_register:IR|instruction_reg[2]    ; clk          ; clk         ; 0.000        ; 0.011      ; 1.887      ;
+; 1.612 ; program_counter:PC|pc_reg[7]                 ; instruction_register:IR|instruction_reg[8]    ; clk          ; clk         ; 0.000        ; 0.009      ; 1.887      ;
+; 1.616 ; program_counter:PC|pc_reg[7]                 ; instruction_register:IR|instruction_reg[12]   ; clk          ; clk         ; 0.000        ; 0.009      ; 1.891      ;
+; 1.618 ; program_counter:PC|pc_reg[7]                 ; instruction_register:IR|instruction_reg[10]   ; clk          ; clk         ; 0.000        ; 0.009      ; 1.893      ;
+; 1.620 ; program_counter:PC|pc_reg[7]                 ; instruction_register:IR|instruction_reg[14]   ; clk          ; clk         ; 0.000        ; 0.009      ; 1.895      ;
+; 1.620 ; program_counter:PC|pc_reg[1]                 ; program_counter:PC|pc_reg[5]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 1.886      ;
+; 1.622 ; program_counter:PC|pc_reg[7]                 ; instruction_register:IR|instruction_reg[0]    ; clk          ; clk         ; 0.000        ; 0.009      ; 1.897      ;
++-------+----------------------------------------------+-----------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------+
+; Slow Model Minimum Pulse Width: 'clk'                                                                                        ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target                                      ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------------------------+
+; -1.380 ; 1.000        ; 2.380          ; Port Rate        ; clk   ; Rise       ; clk                                         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; control_fsm:FSM|current_state.DECODE        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; control_fsm:FSM|current_state.DECODE        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; control_fsm:FSM|current_state.EXEC_ALU      ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; control_fsm:FSM|current_state.EXEC_ALU      ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; control_fsm:FSM|current_state.EXEC_IMM      ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; control_fsm:FSM|current_state.EXEC_IMM      ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; control_fsm:FSM|current_state.FETCH         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; control_fsm:FSM|current_state.FETCH         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; control_fsm:FSM|current_state.JMPZ          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; control_fsm:FSM|current_state.JMPZ          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; control_fsm:FSM|current_state.LOAD_REQ      ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; control_fsm:FSM|current_state.LOAD_REQ      ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; control_fsm:FSM|current_state.LOAD_WB       ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; control_fsm:FSM|current_state.LOAD_WB       ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; control_fsm:FSM|current_state.STORE         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; control_fsm:FSM|current_state.STORE         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[0]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[0]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[10] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[10] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[11] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[11] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[12] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[12] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[13] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[13] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[14] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[14] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[15] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[15] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[1]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[1]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[2]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[2]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[3]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[3]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[4]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[4]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[5]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[5]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[6]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[6]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[7]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[7]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[8]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[8]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[9]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[9]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~100          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~100          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~101          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~101          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~102          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~102          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~103          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~103          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~104          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~104          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~105          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~105          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~106          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~106          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~107          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~107          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~108          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~108          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~109          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~109          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~110          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~110          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~111          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~111          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~112          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~112          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~113          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~113          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~114          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~114          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~115          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~115          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~116          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~116          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~117          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~117          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~118          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~118          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~119          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~119          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~120          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~120          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~121          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~121          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~122          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~122          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~123          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~123          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~124          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~124          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~125          ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; reset     ; clk        ; 4.174 ; 4.174 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; reset     ; clk        ; -0.045 ; -0.045 ; Rise       ; clk             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++--------------------------------------------------------------------------------------+
+; Clock to Output Times                                                                ;
++------------------------+------------+--------+--------+------------+-----------------+
+; Data Port              ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++------------------------+------------+--------+--------+------------+-----------------+
+; alu_result_debug[*]    ; clk        ; 16.029 ; 16.029 ; Rise       ; clk             ;
+;  alu_result_debug[0]   ; clk        ; 14.280 ; 14.280 ; Rise       ; clk             ;
+;  alu_result_debug[1]   ; clk        ; 15.337 ; 15.337 ; Rise       ; clk             ;
+;  alu_result_debug[2]   ; clk        ; 14.932 ; 14.932 ; Rise       ; clk             ;
+;  alu_result_debug[3]   ; clk        ; 14.543 ; 14.543 ; Rise       ; clk             ;
+;  alu_result_debug[4]   ; clk        ; 15.051 ; 15.051 ; Rise       ; clk             ;
+;  alu_result_debug[5]   ; clk        ; 14.408 ; 14.408 ; Rise       ; clk             ;
+;  alu_result_debug[6]   ; clk        ; 15.141 ; 15.141 ; Rise       ; clk             ;
+;  alu_result_debug[7]   ; clk        ; 15.022 ; 15.022 ; Rise       ; clk             ;
+;  alu_result_debug[8]   ; clk        ; 15.443 ; 15.443 ; Rise       ; clk             ;
+;  alu_result_debug[9]   ; clk        ; 14.944 ; 14.944 ; Rise       ; clk             ;
+;  alu_result_debug[10]  ; clk        ; 15.790 ; 15.790 ; Rise       ; clk             ;
+;  alu_result_debug[11]  ; clk        ; 15.673 ; 15.673 ; Rise       ; clk             ;
+;  alu_result_debug[12]  ; clk        ; 14.822 ; 14.822 ; Rise       ; clk             ;
+;  alu_result_debug[13]  ; clk        ; 15.219 ; 15.219 ; Rise       ; clk             ;
+;  alu_result_debug[14]  ; clk        ; 16.029 ; 16.029 ; Rise       ; clk             ;
+;  alu_result_debug[15]  ; clk        ; 15.323 ; 15.323 ; Rise       ; clk             ;
+; instruction_debug[*]   ; clk        ; 8.265  ; 8.265  ; Rise       ; clk             ;
+;  instruction_debug[0]  ; clk        ; 7.260  ; 7.260  ; Rise       ; clk             ;
+;  instruction_debug[1]  ; clk        ; 7.278  ; 7.278  ; Rise       ; clk             ;
+;  instruction_debug[2]  ; clk        ; 7.811  ; 7.811  ; Rise       ; clk             ;
+;  instruction_debug[3]  ; clk        ; 7.365  ; 7.365  ; Rise       ; clk             ;
+;  instruction_debug[4]  ; clk        ; 7.938  ; 7.938  ; Rise       ; clk             ;
+;  instruction_debug[5]  ; clk        ; 7.284  ; 7.284  ; Rise       ; clk             ;
+;  instruction_debug[6]  ; clk        ; 7.938  ; 7.938  ; Rise       ; clk             ;
+;  instruction_debug[8]  ; clk        ; 7.235  ; 7.235  ; Rise       ; clk             ;
+;  instruction_debug[9]  ; clk        ; 8.265  ; 8.265  ; Rise       ; clk             ;
+;  instruction_debug[10] ; clk        ; 7.351  ; 7.351  ; Rise       ; clk             ;
+;  instruction_debug[12] ; clk        ; 8.189  ; 8.189  ; Rise       ; clk             ;
+;  instruction_debug[13] ; clk        ; 7.304  ; 7.304  ; Rise       ; clk             ;
+;  instruction_debug[14] ; clk        ; 7.472  ; 7.472  ; Rise       ; clk             ;
+;  instruction_debug[15] ; clk        ; 8.145  ; 8.145  ; Rise       ; clk             ;
+; memory_data_debug[*]   ; clk        ; 7.496  ; 7.496  ; Rise       ; clk             ;
+;  memory_data_debug[0]  ; clk        ; 7.496  ; 7.496  ; Rise       ; clk             ;
+;  memory_data_debug[1]  ; clk        ; 6.962  ; 6.962  ; Rise       ; clk             ;
+;  memory_data_debug[2]  ; clk        ; 7.169  ; 7.169  ; Rise       ; clk             ;
+;  memory_data_debug[3]  ; clk        ; 7.153  ; 7.153  ; Rise       ; clk             ;
+;  memory_data_debug[4]  ; clk        ; 6.733  ; 6.733  ; Rise       ; clk             ;
+;  memory_data_debug[5]  ; clk        ; 7.006  ; 7.006  ; Rise       ; clk             ;
+;  memory_data_debug[6]  ; clk        ; 6.726  ; 6.726  ; Rise       ; clk             ;
+;  memory_data_debug[7]  ; clk        ; 7.021  ; 7.021  ; Rise       ; clk             ;
+;  memory_data_debug[8]  ; clk        ; 6.988  ; 6.988  ; Rise       ; clk             ;
+;  memory_data_debug[9]  ; clk        ; 7.008  ; 7.008  ; Rise       ; clk             ;
+;  memory_data_debug[10] ; clk        ; 7.058  ; 7.058  ; Rise       ; clk             ;
+;  memory_data_debug[11] ; clk        ; 7.239  ; 7.239  ; Rise       ; clk             ;
+;  memory_data_debug[12] ; clk        ; 6.985  ; 6.985  ; Rise       ; clk             ;
+;  memory_data_debug[13] ; clk        ; 6.707  ; 6.707  ; Rise       ; clk             ;
+;  memory_data_debug[14] ; clk        ; 6.955  ; 6.955  ; Rise       ; clk             ;
+;  memory_data_debug[15] ; clk        ; 7.297  ; 7.297  ; Rise       ; clk             ;
+; operand_a_debug[*]     ; clk        ; 12.725 ; 12.725 ; Rise       ; clk             ;
+;  operand_a_debug[0]    ; clk        ; 11.240 ; 11.240 ; Rise       ; clk             ;
+;  operand_a_debug[1]    ; clk        ; 11.688 ; 11.688 ; Rise       ; clk             ;
+;  operand_a_debug[2]    ; clk        ; 11.784 ; 11.784 ; Rise       ; clk             ;
+;  operand_a_debug[3]    ; clk        ; 12.338 ; 12.338 ; Rise       ; clk             ;
+;  operand_a_debug[4]    ; clk        ; 12.536 ; 12.536 ; Rise       ; clk             ;
+;  operand_a_debug[5]    ; clk        ; 11.964 ; 11.964 ; Rise       ; clk             ;
+;  operand_a_debug[6]    ; clk        ; 11.432 ; 11.432 ; Rise       ; clk             ;
+;  operand_a_debug[7]    ; clk        ; 12.599 ; 12.599 ; Rise       ; clk             ;
+;  operand_a_debug[8]    ; clk        ; 11.582 ; 11.582 ; Rise       ; clk             ;
+;  operand_a_debug[9]    ; clk        ; 12.725 ; 12.725 ; Rise       ; clk             ;
+;  operand_a_debug[10]   ; clk        ; 12.399 ; 12.399 ; Rise       ; clk             ;
+;  operand_a_debug[11]   ; clk        ; 11.386 ; 11.386 ; Rise       ; clk             ;
+;  operand_a_debug[12]   ; clk        ; 12.249 ; 12.249 ; Rise       ; clk             ;
+;  operand_a_debug[13]   ; clk        ; 12.570 ; 12.570 ; Rise       ; clk             ;
+;  operand_a_debug[14]   ; clk        ; 12.339 ; 12.339 ; Rise       ; clk             ;
+;  operand_a_debug[15]   ; clk        ; 12.302 ; 12.302 ; Rise       ; clk             ;
+; operand_b_debug[*]     ; clk        ; 12.114 ; 12.114 ; Rise       ; clk             ;
+;  operand_b_debug[0]    ; clk        ; 10.315 ; 10.315 ; Rise       ; clk             ;
+;  operand_b_debug[1]    ; clk        ; 10.030 ; 10.030 ; Rise       ; clk             ;
+;  operand_b_debug[2]    ; clk        ; 10.960 ; 10.960 ; Rise       ; clk             ;
+;  operand_b_debug[3]    ; clk        ; 10.410 ; 10.410 ; Rise       ; clk             ;
+;  operand_b_debug[4]    ; clk        ; 10.633 ; 10.633 ; Rise       ; clk             ;
+;  operand_b_debug[5]    ; clk        ; 11.876 ; 11.876 ; Rise       ; clk             ;
+;  operand_b_debug[6]    ; clk        ; 10.690 ; 10.690 ; Rise       ; clk             ;
+;  operand_b_debug[7]    ; clk        ; 10.983 ; 10.983 ; Rise       ; clk             ;
+;  operand_b_debug[8]    ; clk        ; 10.706 ; 10.706 ; Rise       ; clk             ;
+;  operand_b_debug[9]    ; clk        ; 11.791 ; 11.791 ; Rise       ; clk             ;
+;  operand_b_debug[10]   ; clk        ; 10.968 ; 10.968 ; Rise       ; clk             ;
+;  operand_b_debug[11]   ; clk        ; 11.431 ; 11.431 ; Rise       ; clk             ;
+;  operand_b_debug[12]   ; clk        ; 11.246 ; 11.246 ; Rise       ; clk             ;
+;  operand_b_debug[13]   ; clk        ; 11.252 ; 11.252 ; Rise       ; clk             ;
+;  operand_b_debug[14]   ; clk        ; 11.673 ; 11.673 ; Rise       ; clk             ;
+;  operand_b_debug[15]   ; clk        ; 12.114 ; 12.114 ; Rise       ; clk             ;
+; pc_debug[*]            ; clk        ; 7.474  ; 7.474  ; Rise       ; clk             ;
+;  pc_debug[0]           ; clk        ; 7.204  ; 7.204  ; Rise       ; clk             ;
+;  pc_debug[1]           ; clk        ; 6.955  ; 6.955  ; Rise       ; clk             ;
+;  pc_debug[2]           ; clk        ; 7.237  ; 7.237  ; Rise       ; clk             ;
+;  pc_debug[3]           ; clk        ; 6.952  ; 6.952  ; Rise       ; clk             ;
+;  pc_debug[4]           ; clk        ; 7.182  ; 7.182  ; Rise       ; clk             ;
+;  pc_debug[5]           ; clk        ; 7.474  ; 7.474  ; Rise       ; clk             ;
+;  pc_debug[6]           ; clk        ; 7.434  ; 7.434  ; Rise       ; clk             ;
+;  pc_debug[7]           ; clk        ; 7.256  ; 7.256  ; Rise       ; clk             ;
+;  pc_debug[8]           ; clk        ; 7.371  ; 7.371  ; Rise       ; clk             ;
+;  pc_debug[9]           ; clk        ; 6.961  ; 6.961  ; Rise       ; clk             ;
+;  pc_debug[10]          ; clk        ; 7.206  ; 7.206  ; Rise       ; clk             ;
+;  pc_debug[11]          ; clk        ; 7.459  ; 7.459  ; Rise       ; clk             ;
+;  pc_debug[12]          ; clk        ; 7.427  ; 7.427  ; Rise       ; clk             ;
+;  pc_debug[13]          ; clk        ; 7.196  ; 7.196  ; Rise       ; clk             ;
+;  pc_debug[14]          ; clk        ; 7.454  ; 7.454  ; Rise       ; clk             ;
+;  pc_debug[15]          ; clk        ; 6.994  ; 6.994  ; Rise       ; clk             ;
+; zero_debug             ; clk        ; 16.382 ; 16.382 ; Rise       ; clk             ;
++------------------------+------------+--------+--------+------------+-----------------+
+
+
++--------------------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                                        ;
++------------------------+------------+--------+--------+------------+-----------------+
+; Data Port              ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++------------------------+------------+--------+--------+------------+-----------------+
+; alu_result_debug[*]    ; clk        ; 8.189  ; 8.189  ; Rise       ; clk             ;
+;  alu_result_debug[0]   ; clk        ; 9.686  ; 9.686  ; Rise       ; clk             ;
+;  alu_result_debug[1]   ; clk        ; 10.325 ; 10.325 ; Rise       ; clk             ;
+;  alu_result_debug[2]   ; clk        ; 9.485  ; 9.485  ; Rise       ; clk             ;
+;  alu_result_debug[3]   ; clk        ; 8.938  ; 8.938  ; Rise       ; clk             ;
+;  alu_result_debug[4]   ; clk        ; 9.017  ; 9.017  ; Rise       ; clk             ;
+;  alu_result_debug[5]   ; clk        ; 8.442  ; 8.442  ; Rise       ; clk             ;
+;  alu_result_debug[6]   ; clk        ; 10.005 ; 10.005 ; Rise       ; clk             ;
+;  alu_result_debug[7]   ; clk        ; 10.093 ; 10.093 ; Rise       ; clk             ;
+;  alu_result_debug[8]   ; clk        ; 9.425  ; 9.425  ; Rise       ; clk             ;
+;  alu_result_debug[9]   ; clk        ; 8.189  ; 8.189  ; Rise       ; clk             ;
+;  alu_result_debug[10]  ; clk        ; 10.151 ; 10.151 ; Rise       ; clk             ;
+;  alu_result_debug[11]  ; clk        ; 9.808  ; 9.808  ; Rise       ; clk             ;
+;  alu_result_debug[12]  ; clk        ; 9.359  ; 9.359  ; Rise       ; clk             ;
+;  alu_result_debug[13]  ; clk        ; 9.219  ; 9.219  ; Rise       ; clk             ;
+;  alu_result_debug[14]  ; clk        ; 10.313 ; 10.313 ; Rise       ; clk             ;
+;  alu_result_debug[15]  ; clk        ; 9.846  ; 9.846  ; Rise       ; clk             ;
+; instruction_debug[*]   ; clk        ; 7.235  ; 7.235  ; Rise       ; clk             ;
+;  instruction_debug[0]  ; clk        ; 7.260  ; 7.260  ; Rise       ; clk             ;
+;  instruction_debug[1]  ; clk        ; 7.278  ; 7.278  ; Rise       ; clk             ;
+;  instruction_debug[2]  ; clk        ; 7.811  ; 7.811  ; Rise       ; clk             ;
+;  instruction_debug[3]  ; clk        ; 7.365  ; 7.365  ; Rise       ; clk             ;
+;  instruction_debug[4]  ; clk        ; 7.938  ; 7.938  ; Rise       ; clk             ;
+;  instruction_debug[5]  ; clk        ; 7.284  ; 7.284  ; Rise       ; clk             ;
+;  instruction_debug[6]  ; clk        ; 7.938  ; 7.938  ; Rise       ; clk             ;
+;  instruction_debug[8]  ; clk        ; 7.235  ; 7.235  ; Rise       ; clk             ;
+;  instruction_debug[9]  ; clk        ; 8.265  ; 8.265  ; Rise       ; clk             ;
+;  instruction_debug[10] ; clk        ; 7.351  ; 7.351  ; Rise       ; clk             ;
+;  instruction_debug[12] ; clk        ; 8.189  ; 8.189  ; Rise       ; clk             ;
+;  instruction_debug[13] ; clk        ; 7.304  ; 7.304  ; Rise       ; clk             ;
+;  instruction_debug[14] ; clk        ; 7.472  ; 7.472  ; Rise       ; clk             ;
+;  instruction_debug[15] ; clk        ; 8.145  ; 8.145  ; Rise       ; clk             ;
+; memory_data_debug[*]   ; clk        ; 6.707  ; 6.707  ; Rise       ; clk             ;
+;  memory_data_debug[0]  ; clk        ; 7.496  ; 7.496  ; Rise       ; clk             ;
+;  memory_data_debug[1]  ; clk        ; 6.962  ; 6.962  ; Rise       ; clk             ;
+;  memory_data_debug[2]  ; clk        ; 7.169  ; 7.169  ; Rise       ; clk             ;
+;  memory_data_debug[3]  ; clk        ; 7.153  ; 7.153  ; Rise       ; clk             ;
+;  memory_data_debug[4]  ; clk        ; 6.733  ; 6.733  ; Rise       ; clk             ;
+;  memory_data_debug[5]  ; clk        ; 7.006  ; 7.006  ; Rise       ; clk             ;
+;  memory_data_debug[6]  ; clk        ; 6.726  ; 6.726  ; Rise       ; clk             ;
+;  memory_data_debug[7]  ; clk        ; 7.021  ; 7.021  ; Rise       ; clk             ;
+;  memory_data_debug[8]  ; clk        ; 6.988  ; 6.988  ; Rise       ; clk             ;
+;  memory_data_debug[9]  ; clk        ; 7.008  ; 7.008  ; Rise       ; clk             ;
+;  memory_data_debug[10] ; clk        ; 7.058  ; 7.058  ; Rise       ; clk             ;
+;  memory_data_debug[11] ; clk        ; 7.239  ; 7.239  ; Rise       ; clk             ;
+;  memory_data_debug[12] ; clk        ; 6.985  ; 6.985  ; Rise       ; clk             ;
+;  memory_data_debug[13] ; clk        ; 6.707  ; 6.707  ; Rise       ; clk             ;
+;  memory_data_debug[14] ; clk        ; 6.955  ; 6.955  ; Rise       ; clk             ;
+;  memory_data_debug[15] ; clk        ; 7.297  ; 7.297  ; Rise       ; clk             ;
+; operand_a_debug[*]     ; clk        ; 8.015  ; 8.015  ; Rise       ; clk             ;
+;  operand_a_debug[0]    ; clk        ; 8.086  ; 8.086  ; Rise       ; clk             ;
+;  operand_a_debug[1]    ; clk        ; 8.746  ; 8.746  ; Rise       ; clk             ;
+;  operand_a_debug[2]    ; clk        ; 8.923  ; 8.923  ; Rise       ; clk             ;
+;  operand_a_debug[3]    ; clk        ; 8.876  ; 8.876  ; Rise       ; clk             ;
+;  operand_a_debug[4]    ; clk        ; 8.935  ; 8.935  ; Rise       ; clk             ;
+;  operand_a_debug[5]    ; clk        ; 8.799  ; 8.799  ; Rise       ; clk             ;
+;  operand_a_debug[6]    ; clk        ; 8.015  ; 8.015  ; Rise       ; clk             ;
+;  operand_a_debug[7]    ; clk        ; 9.962  ; 9.962  ; Rise       ; clk             ;
+;  operand_a_debug[8]    ; clk        ; 8.413  ; 8.413  ; Rise       ; clk             ;
+;  operand_a_debug[9]    ; clk        ; 8.963  ; 8.963  ; Rise       ; clk             ;
+;  operand_a_debug[10]   ; clk        ; 9.230  ; 9.230  ; Rise       ; clk             ;
+;  operand_a_debug[11]   ; clk        ; 8.326  ; 8.326  ; Rise       ; clk             ;
+;  operand_a_debug[12]   ; clk        ; 9.363  ; 9.363  ; Rise       ; clk             ;
+;  operand_a_debug[13]   ; clk        ; 9.433  ; 9.433  ; Rise       ; clk             ;
+;  operand_a_debug[14]   ; clk        ; 9.195  ; 9.195  ; Rise       ; clk             ;
+;  operand_a_debug[15]   ; clk        ; 9.792  ; 9.792  ; Rise       ; clk             ;
+; operand_b_debug[*]     ; clk        ; 7.653  ; 7.653  ; Rise       ; clk             ;
+;  operand_b_debug[0]    ; clk        ; 8.029  ; 8.029  ; Rise       ; clk             ;
+;  operand_b_debug[1]    ; clk        ; 7.653  ; 7.653  ; Rise       ; clk             ;
+;  operand_b_debug[2]    ; clk        ; 9.173  ; 9.173  ; Rise       ; clk             ;
+;  operand_b_debug[3]    ; clk        ; 8.163  ; 8.163  ; Rise       ; clk             ;
+;  operand_b_debug[4]    ; clk        ; 8.412  ; 8.412  ; Rise       ; clk             ;
+;  operand_b_debug[5]    ; clk        ; 8.738  ; 8.738  ; Rise       ; clk             ;
+;  operand_b_debug[6]    ; clk        ; 8.172  ; 8.172  ; Rise       ; clk             ;
+;  operand_b_debug[7]    ; clk        ; 8.415  ; 8.415  ; Rise       ; clk             ;
+;  operand_b_debug[8]    ; clk        ; 8.373  ; 8.373  ; Rise       ; clk             ;
+;  operand_b_debug[9]    ; clk        ; 9.008  ; 9.008  ; Rise       ; clk             ;
+;  operand_b_debug[10]   ; clk        ; 8.293  ; 8.293  ; Rise       ; clk             ;
+;  operand_b_debug[11]   ; clk        ; 8.203  ; 8.203  ; Rise       ; clk             ;
+;  operand_b_debug[12]   ; clk        ; 8.223  ; 8.223  ; Rise       ; clk             ;
+;  operand_b_debug[13]   ; clk        ; 8.402  ; 8.402  ; Rise       ; clk             ;
+;  operand_b_debug[14]   ; clk        ; 8.239  ; 8.239  ; Rise       ; clk             ;
+;  operand_b_debug[15]   ; clk        ; 8.562  ; 8.562  ; Rise       ; clk             ;
+; pc_debug[*]            ; clk        ; 6.952  ; 6.952  ; Rise       ; clk             ;
+;  pc_debug[0]           ; clk        ; 7.204  ; 7.204  ; Rise       ; clk             ;
+;  pc_debug[1]           ; clk        ; 6.955  ; 6.955  ; Rise       ; clk             ;
+;  pc_debug[2]           ; clk        ; 7.237  ; 7.237  ; Rise       ; clk             ;
+;  pc_debug[3]           ; clk        ; 6.952  ; 6.952  ; Rise       ; clk             ;
+;  pc_debug[4]           ; clk        ; 7.182  ; 7.182  ; Rise       ; clk             ;
+;  pc_debug[5]           ; clk        ; 7.474  ; 7.474  ; Rise       ; clk             ;
+;  pc_debug[6]           ; clk        ; 7.434  ; 7.434  ; Rise       ; clk             ;
+;  pc_debug[7]           ; clk        ; 7.256  ; 7.256  ; Rise       ; clk             ;
+;  pc_debug[8]           ; clk        ; 7.371  ; 7.371  ; Rise       ; clk             ;
+;  pc_debug[9]           ; clk        ; 6.961  ; 6.961  ; Rise       ; clk             ;
+;  pc_debug[10]          ; clk        ; 7.206  ; 7.206  ; Rise       ; clk             ;
+;  pc_debug[11]          ; clk        ; 7.459  ; 7.459  ; Rise       ; clk             ;
+;  pc_debug[12]          ; clk        ; 7.427  ; 7.427  ; Rise       ; clk             ;
+;  pc_debug[13]          ; clk        ; 7.196  ; 7.196  ; Rise       ; clk             ;
+;  pc_debug[14]          ; clk        ; 7.454  ; 7.454  ; Rise       ; clk             ;
+;  pc_debug[15]          ; clk        ; 6.994  ; 6.994  ; Rise       ; clk             ;
+; zero_debug             ; clk        ; 10.199 ; 10.199 ; Rise       ; clk             ;
++------------------------+------------+--------+--------+------------+-----------------+
+
+
++--------------------------------+
+; Fast Model Setup Summary       ;
++-------+--------+---------------+
+; Clock ; Slack  ; End Point TNS ;
++-------+--------+---------------+
+; clk   ; -4.387 ; -2721.588     ;
++-------+--------+---------------+
+
+
++-------------------------------+
+; Fast Model Hold Summary       ;
++-------+-------+---------------+
+; Clock ; Slack ; End Point TNS ;
++-------+-------+---------------+
+; clk   ; 0.243 ; 0.000         ;
++-------+-------+---------------+
+
+
+-------------------------------
+; Fast Model Recovery Summary ;
+-------------------------------
+No paths to report.
+
+
+------------------------------
+; Fast Model Removal Summary ;
+------------------------------
+No paths to report.
+
+
++----------------------------------------+
+; Fast Model Minimum Pulse Width Summary ;
++-------+--------+-----------------------+
+; Clock ; Slack  ; End Point TNS         ;
++-------+--------+-----------------------+
+; clk   ; -1.380 ; -1206.380             ;
++-------+--------+-----------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Setup: 'clk'                                                                                                                                    ;
++--------+---------------------------------------------+-------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                                   ; To Node                       ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+---------------------------------------------+-------------------------------+--------------+-------------+--------------+------------+------------+
+; -4.387 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[15] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.410      ;
+; -4.369 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[15] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.392      ;
+; -4.357 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[15] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.380      ;
+; -4.352 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[14] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.375      ;
+; -4.334 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[14] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.357      ;
+; -4.322 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[14] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.345      ;
+; -4.317 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[13] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.340      ;
+; -4.311 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[15] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.334      ;
+; -4.299 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[13] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.322      ;
+; -4.287 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[13] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.310      ;
+; -4.282 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[12] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.305      ;
+; -4.276 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[14] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.299      ;
+; -4.264 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[12] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.287      ;
+; -4.252 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[12] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.275      ;
+; -4.247 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[11] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.270      ;
+; -4.241 ; instruction_register:IR|instruction_reg[4]  ; program_counter:PC|pc_reg[15] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.264      ;
+; -4.241 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[13] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.264      ;
+; -4.237 ; instruction_register:IR|instruction_reg[9]  ; program_counter:PC|pc_reg[15] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.260      ;
+; -4.229 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[11] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.252      ;
+; -4.217 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[11] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.240      ;
+; -4.212 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[10] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.235      ;
+; -4.206 ; instruction_register:IR|instruction_reg[4]  ; program_counter:PC|pc_reg[14] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.229      ;
+; -4.206 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[12] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.229      ;
+; -4.202 ; instruction_register:IR|instruction_reg[9]  ; program_counter:PC|pc_reg[14] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.225      ;
+; -4.194 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[10] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.217      ;
+; -4.190 ; instruction_register:IR|instruction_reg[8]  ; program_counter:PC|pc_reg[15] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.213      ;
+; -4.182 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[10] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.205      ;
+; -4.177 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[9]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.200      ;
+; -4.171 ; instruction_register:IR|instruction_reg[4]  ; program_counter:PC|pc_reg[13] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.194      ;
+; -4.171 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[11] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.194      ;
+; -4.167 ; instruction_register:IR|instruction_reg[9]  ; program_counter:PC|pc_reg[13] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.190      ;
+; -4.159 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[9]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.182      ;
+; -4.155 ; instruction_register:IR|instruction_reg[8]  ; program_counter:PC|pc_reg[14] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.178      ;
+; -4.147 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[9]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.170      ;
+; -4.142 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[8]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.165      ;
+; -4.136 ; instruction_register:IR|instruction_reg[4]  ; program_counter:PC|pc_reg[12] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.159      ;
+; -4.136 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[10] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.159      ;
+; -4.132 ; instruction_register:IR|instruction_reg[9]  ; program_counter:PC|pc_reg[12] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.155      ;
+; -4.124 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[8]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.147      ;
+; -4.120 ; instruction_register:IR|instruction_reg[8]  ; program_counter:PC|pc_reg[13] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.143      ;
+; -4.112 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[8]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.135      ;
+; -4.101 ; instruction_register:IR|instruction_reg[4]  ; program_counter:PC|pc_reg[11] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.124      ;
+; -4.101 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[9]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.124      ;
+; -4.097 ; instruction_register:IR|instruction_reg[9]  ; program_counter:PC|pc_reg[11] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.120      ;
+; -4.093 ; instruction_register:IR|instruction_reg[5]  ; program_counter:PC|pc_reg[15] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.116      ;
+; -4.085 ; instruction_register:IR|instruction_reg[8]  ; program_counter:PC|pc_reg[12] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.108      ;
+; -4.066 ; instruction_register:IR|instruction_reg[4]  ; program_counter:PC|pc_reg[10] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.089      ;
+; -4.066 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[8]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.089      ;
+; -4.062 ; instruction_register:IR|instruction_reg[9]  ; program_counter:PC|pc_reg[10] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.085      ;
+; -4.058 ; instruction_register:IR|instruction_reg[5]  ; program_counter:PC|pc_reg[14] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.081      ;
+; -4.050 ; instruction_register:IR|instruction_reg[8]  ; program_counter:PC|pc_reg[11] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.073      ;
+; -4.048 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[7]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.071      ;
+; -4.031 ; instruction_register:IR|instruction_reg[4]  ; program_counter:PC|pc_reg[9]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.054      ;
+; -4.030 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[7]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.053      ;
+; -4.029 ; instruction_register:IR|instruction_reg[1]  ; program_counter:PC|pc_reg[15] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.052      ;
+; -4.027 ; instruction_register:IR|instruction_reg[9]  ; program_counter:PC|pc_reg[9]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.050      ;
+; -4.024 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[4]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.047      ;
+; -4.024 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[5]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.047      ;
+; -4.024 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[6]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.047      ;
+; -4.024 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[1]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.047      ;
+; -4.024 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[3]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.047      ;
+; -4.024 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[2]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.047      ;
+; -4.024 ; instruction_register:IR|instruction_reg[12] ; program_counter:PC|pc_reg[0]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.047      ;
+; -4.023 ; instruction_register:IR|instruction_reg[5]  ; program_counter:PC|pc_reg[13] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.046      ;
+; -4.018 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[7]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.041      ;
+; -4.015 ; instruction_register:IR|instruction_reg[8]  ; program_counter:PC|pc_reg[10] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.038      ;
+; -4.006 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[4]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.029      ;
+; -4.006 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[5]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.029      ;
+; -4.006 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[6]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.029      ;
+; -4.006 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[1]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.029      ;
+; -4.006 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[3]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.029      ;
+; -4.006 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[2]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.029      ;
+; -4.006 ; instruction_register:IR|instruction_reg[13] ; program_counter:PC|pc_reg[0]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.029      ;
+; -3.996 ; instruction_register:IR|instruction_reg[4]  ; program_counter:PC|pc_reg[8]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.019      ;
+; -3.994 ; instruction_register:IR|instruction_reg[1]  ; program_counter:PC|pc_reg[14] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.017      ;
+; -3.994 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[4]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.017      ;
+; -3.994 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[5]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.017      ;
+; -3.994 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[6]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.017      ;
+; -3.994 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[1]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.017      ;
+; -3.994 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[3]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.017      ;
+; -3.994 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[2]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.017      ;
+; -3.994 ; instruction_register:IR|instruction_reg[14] ; program_counter:PC|pc_reg[0]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.017      ;
+; -3.992 ; instruction_register:IR|instruction_reg[9]  ; program_counter:PC|pc_reg[8]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.015      ;
+; -3.988 ; instruction_register:IR|instruction_reg[5]  ; program_counter:PC|pc_reg[12] ; clk          ; clk         ; 1.000        ; -0.009     ; 5.011      ;
+; -3.980 ; instruction_register:IR|instruction_reg[8]  ; program_counter:PC|pc_reg[9]  ; clk          ; clk         ; 1.000        ; -0.009     ; 5.003      ;
+; -3.972 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[7]  ; clk          ; clk         ; 1.000        ; -0.009     ; 4.995      ;
+; -3.959 ; instruction_register:IR|instruction_reg[1]  ; program_counter:PC|pc_reg[13] ; clk          ; clk         ; 1.000        ; -0.009     ; 4.982      ;
+; -3.953 ; instruction_register:IR|instruction_reg[5]  ; program_counter:PC|pc_reg[11] ; clk          ; clk         ; 1.000        ; -0.009     ; 4.976      ;
+; -3.948 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[4]  ; clk          ; clk         ; 1.000        ; -0.009     ; 4.971      ;
+; -3.948 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[5]  ; clk          ; clk         ; 1.000        ; -0.009     ; 4.971      ;
+; -3.948 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[6]  ; clk          ; clk         ; 1.000        ; -0.009     ; 4.971      ;
+; -3.948 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[1]  ; clk          ; clk         ; 1.000        ; -0.009     ; 4.971      ;
+; -3.948 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[3]  ; clk          ; clk         ; 1.000        ; -0.009     ; 4.971      ;
+; -3.948 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[2]  ; clk          ; clk         ; 1.000        ; -0.009     ; 4.971      ;
+; -3.948 ; instruction_register:IR|instruction_reg[15] ; program_counter:PC|pc_reg[0]  ; clk          ; clk         ; 1.000        ; -0.009     ; 4.971      ;
+; -3.945 ; instruction_register:IR|instruction_reg[8]  ; program_counter:PC|pc_reg[8]  ; clk          ; clk         ; 1.000        ; -0.009     ; 4.968      ;
+; -3.924 ; instruction_register:IR|instruction_reg[1]  ; program_counter:PC|pc_reg[12] ; clk          ; clk         ; 1.000        ; -0.009     ; 4.947      ;
+; -3.918 ; instruction_register:IR|instruction_reg[5]  ; program_counter:PC|pc_reg[10] ; clk          ; clk         ; 1.000        ; -0.009     ; 4.941      ;
+; -3.902 ; instruction_register:IR|instruction_reg[4]  ; program_counter:PC|pc_reg[7]  ; clk          ; clk         ; 1.000        ; -0.009     ; 4.925      ;
+; -3.898 ; instruction_register:IR|instruction_reg[9]  ; program_counter:PC|pc_reg[7]  ; clk          ; clk         ; 1.000        ; -0.009     ; 4.921      ;
++--------+---------------------------------------------+-------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Hold: 'clk'                                                                                                                                                     ;
++-------+----------------------------------------------+-----------------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                    ; To Node                                       ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+----------------------------------------------+-----------------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.243 ; program_counter:PC|pc_reg[15]                ; program_counter:PC|pc_reg[15]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.395      ;
+; 0.251 ; control_fsm:FSM|current_state.DECODE         ; control_fsm:FSM|current_state.LOAD_REQ        ; clk          ; clk         ; 0.000        ; 0.000      ; 0.403      ;
+; 0.251 ; control_fsm:FSM|current_state.DECODE         ; control_fsm:FSM|current_state.FETCH           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.403      ;
+; 0.300 ; control_fsm:FSM|current_state.FETCH          ; control_fsm:FSM|current_state.DECODE          ; clk          ; clk         ; 0.000        ; 0.000      ; 0.452      ;
+; 0.356 ; program_counter:PC|pc_reg[7]                 ; program_counter:PC|pc_reg[7]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.508      ;
+; 0.358 ; program_counter:PC|pc_reg[9]                 ; program_counter:PC|pc_reg[9]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.510      ;
+; 0.358 ; program_counter:PC|pc_reg[11]                ; program_counter:PC|pc_reg[11]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.510      ;
+; 0.361 ; program_counter:PC|pc_reg[13]                ; program_counter:PC|pc_reg[13]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.513      ;
+; 0.361 ; program_counter:PC|pc_reg[14]                ; program_counter:PC|pc_reg[14]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.513      ;
+; 0.369 ; program_counter:PC|pc_reg[6]                 ; program_counter:PC|pc_reg[6]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.521      ;
+; 0.369 ; program_counter:PC|pc_reg[3]                 ; program_counter:PC|pc_reg[3]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.521      ;
+; 0.371 ; program_counter:PC|pc_reg[8]                 ; program_counter:PC|pc_reg[8]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.523      ;
+; 0.371 ; program_counter:PC|pc_reg[10]                ; program_counter:PC|pc_reg[10]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.523      ;
+; 0.372 ; program_counter:PC|pc_reg[12]                ; program_counter:PC|pc_reg[12]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.524      ;
+; 0.427 ; datapath:DP|register_file:RF|registers[5][4] ; datapath:DP|data_memory:DM|ram~1405           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.579      ;
+; 0.432 ; datapath:DP|register_file:RF|registers[5][5] ; datapath:DP|data_memory:DM|ram~1406           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.584      ;
+; 0.439 ; program_counter:PC|pc_reg[5]                 ; program_counter:PC|pc_reg[5]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.591      ;
+; 0.452 ; program_counter:PC|pc_reg[1]                 ; program_counter:PC|pc_reg[1]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.604      ;
+; 0.481 ; program_counter:PC|pc_reg[0]                 ; instruction_register:IR|instruction_reg[5]    ; clk          ; clk         ; 0.000        ; 0.009      ; 0.642      ;
+; 0.486 ; program_counter:PC|pc_reg[0]                 ; instruction_register:IR|instruction_reg[4]    ; clk          ; clk         ; 0.000        ; 0.009      ; 0.647      ;
+; 0.492 ; control_fsm:FSM|current_state.DECODE         ; control_fsm:FSM|current_state.EXEC_ALU        ; clk          ; clk         ; 0.000        ; -0.007     ; 0.637      ;
+; 0.495 ; control_fsm:FSM|current_state.DECODE         ; control_fsm:FSM|current_state.JMPZ            ; clk          ; clk         ; 0.000        ; -0.007     ; 0.640      ;
+; 0.496 ; program_counter:PC|pc_reg[9]                 ; program_counter:PC|pc_reg[10]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.648      ;
+; 0.496 ; program_counter:PC|pc_reg[11]                ; program_counter:PC|pc_reg[12]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.648      ;
+; 0.499 ; program_counter:PC|pc_reg[14]                ; program_counter:PC|pc_reg[15]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.651      ;
+; 0.499 ; program_counter:PC|pc_reg[13]                ; program_counter:PC|pc_reg[14]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.651      ;
+; 0.502 ; control_fsm:FSM|current_state.DECODE         ; control_fsm:FSM|current_state.STORE           ; clk          ; clk         ; 0.000        ; -0.007     ; 0.647      ;
+; 0.503 ; control_fsm:FSM|current_state.DECODE         ; control_fsm:FSM|current_state.EXEC_IMM        ; clk          ; clk         ; 0.000        ; -0.007     ; 0.648      ;
+; 0.509 ; program_counter:PC|pc_reg[3]                 ; program_counter:PC|pc_reg[4]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.661      ;
+; 0.509 ; program_counter:PC|pc_reg[6]                 ; program_counter:PC|pc_reg[7]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.661      ;
+; 0.511 ; program_counter:PC|pc_reg[8]                 ; program_counter:PC|pc_reg[9]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.663      ;
+; 0.511 ; program_counter:PC|pc_reg[10]                ; program_counter:PC|pc_reg[11]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.663      ;
+; 0.512 ; program_counter:PC|pc_reg[12]                ; program_counter:PC|pc_reg[13]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.664      ;
+; 0.521 ; control_fsm:FSM|current_state.LOAD_REQ       ; control_fsm:FSM|current_state.FETCH           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.673      ;
+; 0.531 ; control_fsm:FSM|current_state.LOAD_REQ       ; control_fsm:FSM|current_state.LOAD_WB         ; clk          ; clk         ; 0.000        ; -0.007     ; 0.676      ;
+; 0.531 ; program_counter:PC|pc_reg[9]                 ; program_counter:PC|pc_reg[11]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.683      ;
+; 0.531 ; program_counter:PC|pc_reg[11]                ; program_counter:PC|pc_reg[13]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.683      ;
+; 0.534 ; program_counter:PC|pc_reg[13]                ; program_counter:PC|pc_reg[15]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.686      ;
+; 0.544 ; program_counter:PC|pc_reg[3]                 ; program_counter:PC|pc_reg[5]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.696      ;
+; 0.546 ; program_counter:PC|pc_reg[8]                 ; program_counter:PC|pc_reg[10]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.698      ;
+; 0.546 ; program_counter:PC|pc_reg[10]                ; program_counter:PC|pc_reg[12]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.698      ;
+; 0.547 ; program_counter:PC|pc_reg[12]                ; program_counter:PC|pc_reg[14]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.699      ;
+; 0.549 ; program_counter:PC|pc_reg[7]                 ; program_counter:PC|pc_reg[8]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.701      ;
+; 0.557 ; program_counter:PC|pc_reg[0]                 ; program_counter:PC|pc_reg[0]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.709      ;
+; 0.559 ; program_counter:PC|pc_reg[4]                 ; program_counter:PC|pc_reg[4]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.711      ;
+; 0.565 ; datapath:DP|register_file:RF|registers[2][2] ; datapath:DP|data_memory:DM|ram~1403           ; clk          ; clk         ; 0.000        ; -0.004     ; 0.713      ;
+; 0.566 ; program_counter:PC|pc_reg[9]                 ; program_counter:PC|pc_reg[12]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.718      ;
+; 0.566 ; program_counter:PC|pc_reg[11]                ; program_counter:PC|pc_reg[14]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.718      ;
+; 0.571 ; datapath:DP|register_file:RF|registers[7][2] ; datapath:DP|data_memory:DM|ram~1403           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.723      ;
+; 0.577 ; program_counter:PC|pc_reg[5]                 ; program_counter:PC|pc_reg[6]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.729      ;
+; 0.579 ; program_counter:PC|pc_reg[3]                 ; program_counter:PC|pc_reg[6]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.731      ;
+; 0.581 ; program_counter:PC|pc_reg[8]                 ; program_counter:PC|pc_reg[11]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.733      ;
+; 0.581 ; program_counter:PC|pc_reg[10]                ; program_counter:PC|pc_reg[13]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.733      ;
+; 0.582 ; program_counter:PC|pc_reg[12]                ; program_counter:PC|pc_reg[15]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.734      ;
+; 0.584 ; program_counter:PC|pc_reg[7]                 ; program_counter:PC|pc_reg[9]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.736      ;
+; 0.592 ; program_counter:PC|pc_reg[1]                 ; program_counter:PC|pc_reg[2]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.744      ;
+; 0.601 ; program_counter:PC|pc_reg[9]                 ; program_counter:PC|pc_reg[13]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.753      ;
+; 0.601 ; program_counter:PC|pc_reg[11]                ; program_counter:PC|pc_reg[15]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.753      ;
+; 0.603 ; program_counter:PC|pc_reg[6]                 ; program_counter:PC|pc_reg[8]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.755      ;
+; 0.606 ; datapath:DP|register_file:RF|registers[5][3] ; datapath:DP|data_memory:DM|ram~1404           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.758      ;
+; 0.612 ; program_counter:PC|pc_reg[5]                 ; program_counter:PC|pc_reg[7]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.764      ;
+; 0.614 ; program_counter:PC|pc_reg[3]                 ; program_counter:PC|pc_reg[7]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.766      ;
+; 0.616 ; program_counter:PC|pc_reg[8]                 ; program_counter:PC|pc_reg[12]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.768      ;
+; 0.616 ; program_counter:PC|pc_reg[10]                ; program_counter:PC|pc_reg[14]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.768      ;
+; 0.619 ; program_counter:PC|pc_reg[7]                 ; program_counter:PC|pc_reg[10]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.771      ;
+; 0.620 ; program_counter:PC|pc_reg[7]                 ; instruction_register:IR|instruction_reg[15]   ; clk          ; clk         ; 0.000        ; 0.009      ; 0.781      ;
+; 0.627 ; program_counter:PC|pc_reg[1]                 ; program_counter:PC|pc_reg[3]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.779      ;
+; 0.636 ; program_counter:PC|pc_reg[9]                 ; program_counter:PC|pc_reg[14]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.788      ;
+; 0.636 ; program_counter:PC|pc_reg[6]                 ; instruction_register:IR|instruction_reg[15]   ; clk          ; clk         ; 0.000        ; 0.009      ; 0.797      ;
+; 0.638 ; program_counter:PC|pc_reg[6]                 ; program_counter:PC|pc_reg[9]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.790      ;
+; 0.651 ; program_counter:PC|pc_reg[8]                 ; program_counter:PC|pc_reg[13]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.803      ;
+; 0.651 ; program_counter:PC|pc_reg[10]                ; program_counter:PC|pc_reg[15]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.803      ;
+; 0.654 ; program_counter:PC|pc_reg[7]                 ; program_counter:PC|pc_reg[11]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.806      ;
+; 0.661 ; control_fsm:FSM|current_state.FETCH          ; control_fsm:FSM|current_state.FETCH           ; clk          ; clk         ; 0.000        ; 0.000      ; 0.813      ;
+; 0.662 ; program_counter:PC|pc_reg[1]                 ; program_counter:PC|pc_reg[4]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.814      ;
+; 0.667 ; datapath:DP|register_file:RF|registers[5][2] ; datapath:DP|data_memory:DM|ram~1403           ; clk          ; clk         ; 0.000        ; 0.002      ; 0.821      ;
+; 0.671 ; program_counter:PC|pc_reg[9]                 ; program_counter:PC|pc_reg[15]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.823      ;
+; 0.673 ; program_counter:PC|pc_reg[6]                 ; program_counter:PC|pc_reg[10]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.825      ;
+; 0.680 ; instruction_register:IR|instruction_reg[14]  ; control_fsm:FSM|current_state.STORE           ; clk          ; clk         ; 0.000        ; -0.005     ; 0.827      ;
+; 0.686 ; program_counter:PC|pc_reg[8]                 ; program_counter:PC|pc_reg[14]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.838      ;
+; 0.688 ; program_counter:PC|pc_reg[3]                 ; instruction_register:IR|instruction_reg[15]   ; clk          ; clk         ; 0.000        ; 0.009      ; 0.849      ;
+; 0.689 ; program_counter:PC|pc_reg[7]                 ; program_counter:PC|pc_reg[12]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.841      ;
+; 0.697 ; program_counter:PC|pc_reg[0]                 ; program_counter:PC|pc_reg[1]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.849      ;
+; 0.697 ; program_counter:PC|pc_reg[1]                 ; program_counter:PC|pc_reg[5]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.849      ;
+; 0.699 ; datapath:DP|data_memory:DM|data_out_reg[15]  ; datapath:DP|register_file:RF|registers[6][15] ; clk          ; clk         ; 0.000        ; 0.020      ; 0.871      ;
+; 0.699 ; program_counter:PC|pc_reg[4]                 ; program_counter:PC|pc_reg[5]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.851      ;
+; 0.706 ; program_counter:PC|pc_reg[5]                 ; program_counter:PC|pc_reg[8]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.858      ;
+; 0.708 ; program_counter:PC|pc_reg[6]                 ; program_counter:PC|pc_reg[11]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.860      ;
+; 0.708 ; program_counter:PC|pc_reg[3]                 ; program_counter:PC|pc_reg[8]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.860      ;
+; 0.714 ; datapath:DP|register_file:RF|registers[2][4] ; datapath:DP|data_memory:DM|ram~1405           ; clk          ; clk         ; 0.000        ; -0.013     ; 0.853      ;
+; 0.721 ; program_counter:PC|pc_reg[1]                 ; instruction_register:IR|instruction_reg[5]    ; clk          ; clk         ; 0.000        ; 0.009      ; 0.882      ;
+; 0.721 ; program_counter:PC|pc_reg[8]                 ; program_counter:PC|pc_reg[15]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.873      ;
+; 0.724 ; program_counter:PC|pc_reg[7]                 ; program_counter:PC|pc_reg[13]                 ; clk          ; clk         ; 0.000        ; 0.000      ; 0.876      ;
+; 0.731 ; control_fsm:FSM|current_state.FETCH          ; instruction_register:IR|instruction_reg[3]    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.883      ;
+; 0.731 ; control_fsm:FSM|current_state.FETCH          ; instruction_register:IR|instruction_reg[2]    ; clk          ; clk         ; 0.000        ; 0.000      ; 0.883      ;
+; 0.732 ; program_counter:PC|pc_reg[1]                 ; program_counter:PC|pc_reg[6]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.884      ;
+; 0.732 ; program_counter:PC|pc_reg[0]                 ; program_counter:PC|pc_reg[2]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.884      ;
+; 0.734 ; program_counter:PC|pc_reg[4]                 ; program_counter:PC|pc_reg[6]                  ; clk          ; clk         ; 0.000        ; 0.000      ; 0.886      ;
+; 0.736 ; program_counter:PC|pc_reg[7]                 ; instruction_register:IR|instruction_reg[12]   ; clk          ; clk         ; 0.000        ; 0.009      ; 0.897      ;
+; 0.741 ; program_counter:PC|pc_reg[3]                 ; instruction_register:IR|instruction_reg[2]    ; clk          ; clk         ; 0.000        ; 0.011      ; 0.904      ;
++-------+----------------------------------------------+-----------------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------+
+; Fast Model Minimum Pulse Width: 'clk'                                                                                        ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target                                      ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------------------------+
+; -1.380 ; 1.000        ; 2.380          ; Port Rate        ; clk   ; Rise       ; clk                                         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; control_fsm:FSM|current_state.DECODE        ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; control_fsm:FSM|current_state.DECODE        ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; control_fsm:FSM|current_state.EXEC_ALU      ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; control_fsm:FSM|current_state.EXEC_ALU      ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; control_fsm:FSM|current_state.EXEC_IMM      ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; control_fsm:FSM|current_state.EXEC_IMM      ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; control_fsm:FSM|current_state.FETCH         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; control_fsm:FSM|current_state.FETCH         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; control_fsm:FSM|current_state.JMPZ          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; control_fsm:FSM|current_state.JMPZ          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; control_fsm:FSM|current_state.LOAD_REQ      ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; control_fsm:FSM|current_state.LOAD_REQ      ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; control_fsm:FSM|current_state.LOAD_WB       ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; control_fsm:FSM|current_state.LOAD_WB       ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; control_fsm:FSM|current_state.STORE         ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; control_fsm:FSM|current_state.STORE         ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[0]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[0]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[10] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[10] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[11] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[11] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[12] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[12] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[13] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[13] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[14] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[14] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[15] ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[15] ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[1]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[1]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[2]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[2]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[3]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[3]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[4]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[4]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[5]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[5]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[6]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[6]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[7]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[7]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[8]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[8]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[9]  ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|data_out_reg[9]  ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~100          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~100          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~101          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~101          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~102          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~102          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~103          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~103          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~104          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~104          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~105          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~105          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~106          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~106          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~107          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~107          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~108          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~108          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~109          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~109          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~110          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~110          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~111          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~111          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~112          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~112          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~113          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~113          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~114          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~114          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~115          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~115          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~116          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~116          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~117          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~117          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~118          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~118          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~119          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~119          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~120          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~120          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~121          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~121          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~122          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~122          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~123          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~123          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~124          ;
+; -0.500 ; 0.500        ; 1.000          ; Low Pulse Width  ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~124          ;
+; -0.500 ; 0.500        ; 1.000          ; High Pulse Width ; clk   ; Rise       ; datapath:DP|data_memory:DM|ram~125          ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; reset     ; clk        ; 1.619 ; 1.619 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Hold Times                                                            ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; reset     ; clk        ; 0.278 ; 0.278 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++------------------------------------------------------------------------------------+
+; Clock to Output Times                                                              ;
++------------------------+------------+-------+-------+------------+-----------------+
+; Data Port              ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++------------------------+------------+-------+-------+------------+-----------------+
+; alu_result_debug[*]    ; clk        ; 7.917 ; 7.917 ; Rise       ; clk             ;
+;  alu_result_debug[0]   ; clk        ; 7.044 ; 7.044 ; Rise       ; clk             ;
+;  alu_result_debug[1]   ; clk        ; 7.530 ; 7.530 ; Rise       ; clk             ;
+;  alu_result_debug[2]   ; clk        ; 7.308 ; 7.308 ; Rise       ; clk             ;
+;  alu_result_debug[3]   ; clk        ; 7.220 ; 7.220 ; Rise       ; clk             ;
+;  alu_result_debug[4]   ; clk        ; 7.384 ; 7.384 ; Rise       ; clk             ;
+;  alu_result_debug[5]   ; clk        ; 7.124 ; 7.124 ; Rise       ; clk             ;
+;  alu_result_debug[6]   ; clk        ; 7.506 ; 7.506 ; Rise       ; clk             ;
+;  alu_result_debug[7]   ; clk        ; 7.428 ; 7.428 ; Rise       ; clk             ;
+;  alu_result_debug[8]   ; clk        ; 7.698 ; 7.698 ; Rise       ; clk             ;
+;  alu_result_debug[9]   ; clk        ; 7.409 ; 7.409 ; Rise       ; clk             ;
+;  alu_result_debug[10]  ; clk        ; 7.729 ; 7.729 ; Rise       ; clk             ;
+;  alu_result_debug[11]  ; clk        ; 7.755 ; 7.755 ; Rise       ; clk             ;
+;  alu_result_debug[12]  ; clk        ; 7.345 ; 7.345 ; Rise       ; clk             ;
+;  alu_result_debug[13]  ; clk        ; 7.527 ; 7.527 ; Rise       ; clk             ;
+;  alu_result_debug[14]  ; clk        ; 7.917 ; 7.917 ; Rise       ; clk             ;
+;  alu_result_debug[15]  ; clk        ; 7.600 ; 7.600 ; Rise       ; clk             ;
+; instruction_debug[*]   ; clk        ; 4.586 ; 4.586 ; Rise       ; clk             ;
+;  instruction_debug[0]  ; clk        ; 4.057 ; 4.057 ; Rise       ; clk             ;
+;  instruction_debug[1]  ; clk        ; 4.070 ; 4.070 ; Rise       ; clk             ;
+;  instruction_debug[2]  ; clk        ; 4.320 ; 4.320 ; Rise       ; clk             ;
+;  instruction_debug[3]  ; clk        ; 4.127 ; 4.127 ; Rise       ; clk             ;
+;  instruction_debug[4]  ; clk        ; 4.371 ; 4.371 ; Rise       ; clk             ;
+;  instruction_debug[5]  ; clk        ; 4.084 ; 4.084 ; Rise       ; clk             ;
+;  instruction_debug[6]  ; clk        ; 4.371 ; 4.371 ; Rise       ; clk             ;
+;  instruction_debug[8]  ; clk        ; 4.020 ; 4.020 ; Rise       ; clk             ;
+;  instruction_debug[9]  ; clk        ; 4.586 ; 4.586 ; Rise       ; clk             ;
+;  instruction_debug[10] ; clk        ; 4.095 ; 4.095 ; Rise       ; clk             ;
+;  instruction_debug[12] ; clk        ; 4.434 ; 4.434 ; Rise       ; clk             ;
+;  instruction_debug[13] ; clk        ; 4.083 ; 4.083 ; Rise       ; clk             ;
+;  instruction_debug[14] ; clk        ; 4.113 ; 4.113 ; Rise       ; clk             ;
+;  instruction_debug[15] ; clk        ; 4.504 ; 4.504 ; Rise       ; clk             ;
+; memory_data_debug[*]   ; clk        ; 4.175 ; 4.175 ; Rise       ; clk             ;
+;  memory_data_debug[0]  ; clk        ; 4.175 ; 4.175 ; Rise       ; clk             ;
+;  memory_data_debug[1]  ; clk        ; 3.929 ; 3.929 ; Rise       ; clk             ;
+;  memory_data_debug[2]  ; clk        ; 3.999 ; 3.999 ; Rise       ; clk             ;
+;  memory_data_debug[3]  ; clk        ; 3.991 ; 3.991 ; Rise       ; clk             ;
+;  memory_data_debug[4]  ; clk        ; 3.753 ; 3.753 ; Rise       ; clk             ;
+;  memory_data_debug[5]  ; clk        ; 3.875 ; 3.875 ; Rise       ; clk             ;
+;  memory_data_debug[6]  ; clk        ; 3.763 ; 3.763 ; Rise       ; clk             ;
+;  memory_data_debug[7]  ; clk        ; 3.879 ; 3.879 ; Rise       ; clk             ;
+;  memory_data_debug[8]  ; clk        ; 3.868 ; 3.868 ; Rise       ; clk             ;
+;  memory_data_debug[9]  ; clk        ; 3.873 ; 3.873 ; Rise       ; clk             ;
+;  memory_data_debug[10] ; clk        ; 3.923 ; 3.923 ; Rise       ; clk             ;
+;  memory_data_debug[11] ; clk        ; 3.975 ; 3.975 ; Rise       ; clk             ;
+;  memory_data_debug[12] ; clk        ; 3.940 ; 3.940 ; Rise       ; clk             ;
+;  memory_data_debug[13] ; clk        ; 3.746 ; 3.746 ; Rise       ; clk             ;
+;  memory_data_debug[14] ; clk        ; 3.907 ; 3.907 ; Rise       ; clk             ;
+;  memory_data_debug[15] ; clk        ; 4.008 ; 4.008 ; Rise       ; clk             ;
+; operand_a_debug[*]     ; clk        ; 6.447 ; 6.447 ; Rise       ; clk             ;
+;  operand_a_debug[0]    ; clk        ; 5.762 ; 5.762 ; Rise       ; clk             ;
+;  operand_a_debug[1]    ; clk        ; 5.946 ; 5.946 ; Rise       ; clk             ;
+;  operand_a_debug[2]    ; clk        ; 5.970 ; 5.970 ; Rise       ; clk             ;
+;  operand_a_debug[3]    ; clk        ; 6.233 ; 6.233 ; Rise       ; clk             ;
+;  operand_a_debug[4]    ; clk        ; 6.332 ; 6.332 ; Rise       ; clk             ;
+;  operand_a_debug[5]    ; clk        ; 6.053 ; 6.053 ; Rise       ; clk             ;
+;  operand_a_debug[6]    ; clk        ; 5.823 ; 5.823 ; Rise       ; clk             ;
+;  operand_a_debug[7]    ; clk        ; 6.360 ; 6.360 ; Rise       ; clk             ;
+;  operand_a_debug[8]    ; clk        ; 5.913 ; 5.913 ; Rise       ; clk             ;
+;  operand_a_debug[9]    ; clk        ; 6.447 ; 6.447 ; Rise       ; clk             ;
+;  operand_a_debug[10]   ; clk        ; 6.284 ; 6.284 ; Rise       ; clk             ;
+;  operand_a_debug[11]   ; clk        ; 5.836 ; 5.836 ; Rise       ; clk             ;
+;  operand_a_debug[12]   ; clk        ; 6.260 ; 6.260 ; Rise       ; clk             ;
+;  operand_a_debug[13]   ; clk        ; 6.376 ; 6.376 ; Rise       ; clk             ;
+;  operand_a_debug[14]   ; clk        ; 6.257 ; 6.257 ; Rise       ; clk             ;
+;  operand_a_debug[15]   ; clk        ; 6.233 ; 6.233 ; Rise       ; clk             ;
+; operand_b_debug[*]     ; clk        ; 6.233 ; 6.233 ; Rise       ; clk             ;
+;  operand_b_debug[0]    ; clk        ; 5.408 ; 5.408 ; Rise       ; clk             ;
+;  operand_b_debug[1]    ; clk        ; 5.264 ; 5.264 ; Rise       ; clk             ;
+;  operand_b_debug[2]    ; clk        ; 5.707 ; 5.707 ; Rise       ; clk             ;
+;  operand_b_debug[3]    ; clk        ; 5.440 ; 5.440 ; Rise       ; clk             ;
+;  operand_b_debug[4]    ; clk        ; 5.549 ; 5.549 ; Rise       ; clk             ;
+;  operand_b_debug[5]    ; clk        ; 6.109 ; 6.109 ; Rise       ; clk             ;
+;  operand_b_debug[6]    ; clk        ; 5.567 ; 5.567 ; Rise       ; clk             ;
+;  operand_b_debug[7]    ; clk        ; 5.654 ; 5.654 ; Rise       ; clk             ;
+;  operand_b_debug[8]    ; clk        ; 5.578 ; 5.578 ; Rise       ; clk             ;
+;  operand_b_debug[9]    ; clk        ; 6.042 ; 6.042 ; Rise       ; clk             ;
+;  operand_b_debug[10]   ; clk        ; 5.693 ; 5.693 ; Rise       ; clk             ;
+;  operand_b_debug[11]   ; clk        ; 5.837 ; 5.837 ; Rise       ; clk             ;
+;  operand_b_debug[12]   ; clk        ; 5.742 ; 5.742 ; Rise       ; clk             ;
+;  operand_b_debug[13]   ; clk        ; 5.762 ; 5.762 ; Rise       ; clk             ;
+;  operand_b_debug[14]   ; clk        ; 6.031 ; 6.031 ; Rise       ; clk             ;
+;  operand_b_debug[15]   ; clk        ; 6.233 ; 6.233 ; Rise       ; clk             ;
+; pc_debug[*]            ; clk        ; 4.144 ; 4.144 ; Rise       ; clk             ;
+;  pc_debug[0]           ; clk        ; 4.045 ; 4.045 ; Rise       ; clk             ;
+;  pc_debug[1]           ; clk        ; 3.917 ; 3.917 ; Rise       ; clk             ;
+;  pc_debug[2]           ; clk        ; 4.072 ; 4.072 ; Rise       ; clk             ;
+;  pc_debug[3]           ; clk        ; 3.913 ; 3.913 ; Rise       ; clk             ;
+;  pc_debug[4]           ; clk        ; 4.016 ; 4.016 ; Rise       ; clk             ;
+;  pc_debug[5]           ; clk        ; 4.119 ; 4.119 ; Rise       ; clk             ;
+;  pc_debug[6]           ; clk        ; 4.093 ; 4.093 ; Rise       ; clk             ;
+;  pc_debug[7]           ; clk        ; 4.065 ; 4.065 ; Rise       ; clk             ;
+;  pc_debug[8]           ; clk        ; 4.133 ; 4.133 ; Rise       ; clk             ;
+;  pc_debug[9]           ; clk        ; 3.927 ; 3.927 ; Rise       ; clk             ;
+;  pc_debug[10]          ; clk        ; 4.038 ; 4.038 ; Rise       ; clk             ;
+;  pc_debug[11]          ; clk        ; 4.090 ; 4.090 ; Rise       ; clk             ;
+;  pc_debug[12]          ; clk        ; 4.133 ; 4.133 ; Rise       ; clk             ;
+;  pc_debug[13]          ; clk        ; 4.031 ; 4.031 ; Rise       ; clk             ;
+;  pc_debug[14]          ; clk        ; 4.144 ; 4.144 ; Rise       ; clk             ;
+;  pc_debug[15]          ; clk        ; 3.946 ; 3.946 ; Rise       ; clk             ;
+; zero_debug             ; clk        ; 8.085 ; 8.085 ; Rise       ; clk             ;
++------------------------+------------+-------+-------+------------+-----------------+
+
+
++------------------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                                      ;
++------------------------+------------+-------+-------+------------+-----------------+
+; Data Port              ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++------------------------+------------+-------+-------+------------+-----------------+
+; alu_result_debug[*]    ; clk        ; 4.457 ; 4.457 ; Rise       ; clk             ;
+;  alu_result_debug[0]   ; clk        ; 5.097 ; 5.097 ; Rise       ; clk             ;
+;  alu_result_debug[1]   ; clk        ; 5.365 ; 5.365 ; Rise       ; clk             ;
+;  alu_result_debug[2]   ; clk        ; 4.984 ; 4.984 ; Rise       ; clk             ;
+;  alu_result_debug[3]   ; clk        ; 4.815 ; 4.815 ; Rise       ; clk             ;
+;  alu_result_debug[4]   ; clk        ; 4.812 ; 4.812 ; Rise       ; clk             ;
+;  alu_result_debug[5]   ; clk        ; 4.559 ; 4.559 ; Rise       ; clk             ;
+;  alu_result_debug[6]   ; clk        ; 5.318 ; 5.318 ; Rise       ; clk             ;
+;  alu_result_debug[7]   ; clk        ; 5.329 ; 5.329 ; Rise       ; clk             ;
+;  alu_result_debug[8]   ; clk        ; 5.090 ; 5.090 ; Rise       ; clk             ;
+;  alu_result_debug[9]   ; clk        ; 4.457 ; 4.457 ; Rise       ; clk             ;
+;  alu_result_debug[10]  ; clk        ; 5.267 ; 5.267 ; Rise       ; clk             ;
+;  alu_result_debug[11]  ; clk        ; 5.203 ; 5.203 ; Rise       ; clk             ;
+;  alu_result_debug[12]  ; clk        ; 4.993 ; 4.993 ; Rise       ; clk             ;
+;  alu_result_debug[13]  ; clk        ; 4.940 ; 4.940 ; Rise       ; clk             ;
+;  alu_result_debug[14]  ; clk        ; 5.449 ; 5.449 ; Rise       ; clk             ;
+;  alu_result_debug[15]  ; clk        ; 5.166 ; 5.166 ; Rise       ; clk             ;
+; instruction_debug[*]   ; clk        ; 4.020 ; 4.020 ; Rise       ; clk             ;
+;  instruction_debug[0]  ; clk        ; 4.057 ; 4.057 ; Rise       ; clk             ;
+;  instruction_debug[1]  ; clk        ; 4.070 ; 4.070 ; Rise       ; clk             ;
+;  instruction_debug[2]  ; clk        ; 4.320 ; 4.320 ; Rise       ; clk             ;
+;  instruction_debug[3]  ; clk        ; 4.127 ; 4.127 ; Rise       ; clk             ;
+;  instruction_debug[4]  ; clk        ; 4.371 ; 4.371 ; Rise       ; clk             ;
+;  instruction_debug[5]  ; clk        ; 4.084 ; 4.084 ; Rise       ; clk             ;
+;  instruction_debug[6]  ; clk        ; 4.371 ; 4.371 ; Rise       ; clk             ;
+;  instruction_debug[8]  ; clk        ; 4.020 ; 4.020 ; Rise       ; clk             ;
+;  instruction_debug[9]  ; clk        ; 4.586 ; 4.586 ; Rise       ; clk             ;
+;  instruction_debug[10] ; clk        ; 4.095 ; 4.095 ; Rise       ; clk             ;
+;  instruction_debug[12] ; clk        ; 4.434 ; 4.434 ; Rise       ; clk             ;
+;  instruction_debug[13] ; clk        ; 4.083 ; 4.083 ; Rise       ; clk             ;
+;  instruction_debug[14] ; clk        ; 4.113 ; 4.113 ; Rise       ; clk             ;
+;  instruction_debug[15] ; clk        ; 4.504 ; 4.504 ; Rise       ; clk             ;
+; memory_data_debug[*]   ; clk        ; 3.746 ; 3.746 ; Rise       ; clk             ;
+;  memory_data_debug[0]  ; clk        ; 4.175 ; 4.175 ; Rise       ; clk             ;
+;  memory_data_debug[1]  ; clk        ; 3.929 ; 3.929 ; Rise       ; clk             ;
+;  memory_data_debug[2]  ; clk        ; 3.999 ; 3.999 ; Rise       ; clk             ;
+;  memory_data_debug[3]  ; clk        ; 3.991 ; 3.991 ; Rise       ; clk             ;
+;  memory_data_debug[4]  ; clk        ; 3.753 ; 3.753 ; Rise       ; clk             ;
+;  memory_data_debug[5]  ; clk        ; 3.875 ; 3.875 ; Rise       ; clk             ;
+;  memory_data_debug[6]  ; clk        ; 3.763 ; 3.763 ; Rise       ; clk             ;
+;  memory_data_debug[7]  ; clk        ; 3.879 ; 3.879 ; Rise       ; clk             ;
+;  memory_data_debug[8]  ; clk        ; 3.868 ; 3.868 ; Rise       ; clk             ;
+;  memory_data_debug[9]  ; clk        ; 3.873 ; 3.873 ; Rise       ; clk             ;
+;  memory_data_debug[10] ; clk        ; 3.923 ; 3.923 ; Rise       ; clk             ;
+;  memory_data_debug[11] ; clk        ; 3.975 ; 3.975 ; Rise       ; clk             ;
+;  memory_data_debug[12] ; clk        ; 3.940 ; 3.940 ; Rise       ; clk             ;
+;  memory_data_debug[13] ; clk        ; 3.746 ; 3.746 ; Rise       ; clk             ;
+;  memory_data_debug[14] ; clk        ; 3.907 ; 3.907 ; Rise       ; clk             ;
+;  memory_data_debug[15] ; clk        ; 4.008 ; 4.008 ; Rise       ; clk             ;
+; operand_a_debug[*]     ; clk        ; 4.354 ; 4.354 ; Rise       ; clk             ;
+;  operand_a_debug[0]    ; clk        ; 4.431 ; 4.431 ; Rise       ; clk             ;
+;  operand_a_debug[1]    ; clk        ; 4.635 ; 4.635 ; Rise       ; clk             ;
+;  operand_a_debug[2]    ; clk        ; 4.765 ; 4.765 ; Rise       ; clk             ;
+;  operand_a_debug[3]    ; clk        ; 4.747 ; 4.747 ; Rise       ; clk             ;
+;  operand_a_debug[4]    ; clk        ; 4.764 ; 4.764 ; Rise       ; clk             ;
+;  operand_a_debug[5]    ; clk        ; 4.696 ; 4.696 ; Rise       ; clk             ;
+;  operand_a_debug[6]    ; clk        ; 4.354 ; 4.354 ; Rise       ; clk             ;
+;  operand_a_debug[7]    ; clk        ; 5.215 ; 5.215 ; Rise       ; clk             ;
+;  operand_a_debug[8]    ; clk        ; 4.572 ; 4.572 ; Rise       ; clk             ;
+;  operand_a_debug[9]    ; clk        ; 4.787 ; 4.787 ; Rise       ; clk             ;
+;  operand_a_debug[10]   ; clk        ; 4.937 ; 4.937 ; Rise       ; clk             ;
+;  operand_a_debug[11]   ; clk        ; 4.536 ; 4.536 ; Rise       ; clk             ;
+;  operand_a_debug[12]   ; clk        ; 5.023 ; 5.023 ; Rise       ; clk             ;
+;  operand_a_debug[13]   ; clk        ; 5.041 ; 5.041 ; Rise       ; clk             ;
+;  operand_a_debug[14]   ; clk        ; 4.931 ; 4.931 ; Rise       ; clk             ;
+;  operand_a_debug[15]   ; clk        ; 5.138 ; 5.138 ; Rise       ; clk             ;
+; operand_b_debug[*]     ; clk        ; 4.230 ; 4.230 ; Rise       ; clk             ;
+;  operand_b_debug[0]    ; clk        ; 4.423 ; 4.423 ; Rise       ; clk             ;
+;  operand_b_debug[1]    ; clk        ; 4.230 ; 4.230 ; Rise       ; clk             ;
+;  operand_b_debug[2]    ; clk        ; 4.870 ; 4.870 ; Rise       ; clk             ;
+;  operand_b_debug[3]    ; clk        ; 4.475 ; 4.475 ; Rise       ; clk             ;
+;  operand_b_debug[4]    ; clk        ; 4.580 ; 4.580 ; Rise       ; clk             ;
+;  operand_b_debug[5]    ; clk        ; 4.716 ; 4.716 ; Rise       ; clk             ;
+;  operand_b_debug[6]    ; clk        ; 4.439 ; 4.439 ; Rise       ; clk             ;
+;  operand_b_debug[7]    ; clk        ; 4.515 ; 4.515 ; Rise       ; clk             ;
+;  operand_b_debug[8]    ; clk        ; 4.542 ; 4.542 ; Rise       ; clk             ;
+;  operand_b_debug[9]    ; clk        ; 4.813 ; 4.813 ; Rise       ; clk             ;
+;  operand_b_debug[10]   ; clk        ; 4.476 ; 4.476 ; Rise       ; clk             ;
+;  operand_b_debug[11]   ; clk        ; 4.406 ; 4.406 ; Rise       ; clk             ;
+;  operand_b_debug[12]   ; clk        ; 4.424 ; 4.424 ; Rise       ; clk             ;
+;  operand_b_debug[13]   ; clk        ; 4.529 ; 4.529 ; Rise       ; clk             ;
+;  operand_b_debug[14]   ; clk        ; 4.539 ; 4.539 ; Rise       ; clk             ;
+;  operand_b_debug[15]   ; clk        ; 4.643 ; 4.643 ; Rise       ; clk             ;
+; pc_debug[*]            ; clk        ; 3.913 ; 3.913 ; Rise       ; clk             ;
+;  pc_debug[0]           ; clk        ; 4.045 ; 4.045 ; Rise       ; clk             ;
+;  pc_debug[1]           ; clk        ; 3.917 ; 3.917 ; Rise       ; clk             ;
+;  pc_debug[2]           ; clk        ; 4.072 ; 4.072 ; Rise       ; clk             ;
+;  pc_debug[3]           ; clk        ; 3.913 ; 3.913 ; Rise       ; clk             ;
+;  pc_debug[4]           ; clk        ; 4.016 ; 4.016 ; Rise       ; clk             ;
+;  pc_debug[5]           ; clk        ; 4.119 ; 4.119 ; Rise       ; clk             ;
+;  pc_debug[6]           ; clk        ; 4.093 ; 4.093 ; Rise       ; clk             ;
+;  pc_debug[7]           ; clk        ; 4.065 ; 4.065 ; Rise       ; clk             ;
+;  pc_debug[8]           ; clk        ; 4.133 ; 4.133 ; Rise       ; clk             ;
+;  pc_debug[9]           ; clk        ; 3.927 ; 3.927 ; Rise       ; clk             ;
+;  pc_debug[10]          ; clk        ; 4.038 ; 4.038 ; Rise       ; clk             ;
+;  pc_debug[11]          ; clk        ; 4.090 ; 4.090 ; Rise       ; clk             ;
+;  pc_debug[12]          ; clk        ; 4.133 ; 4.133 ; Rise       ; clk             ;
+;  pc_debug[13]          ; clk        ; 4.031 ; 4.031 ; Rise       ; clk             ;
+;  pc_debug[14]          ; clk        ; 4.144 ; 4.144 ; Rise       ; clk             ;
+;  pc_debug[15]          ; clk        ; 3.946 ; 3.946 ; Rise       ; clk             ;
+; zero_debug             ; clk        ; 5.334 ; 5.334 ; Rise       ; clk             ;
++------------------------+------------+-------+-------+------------+-----------------+
+
+
++---------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                             ;
++------------------+-----------+-------+----------+---------+---------------------+
+; Clock            ; Setup     ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+-----------+-------+----------+---------+---------------------+
+; Worst-case Slack ; -11.106   ; 0.243 ; N/A      ; N/A     ; -1.380              ;
+;  clk             ; -11.106   ; 0.243 ; N/A      ; N/A     ; -1.380              ;
+; Design-wide TNS  ; -7351.355 ; 0.0   ; 0.0      ; 0.0     ; -1206.38            ;
+;  clk             ; -7351.355 ; 0.000 ; N/A      ; N/A     ; -1206.380           ;
++------------------+-----------+-------+----------+---------+---------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; reset     ; clk        ; 4.174 ; 4.174 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Hold Times                                                            ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; reset     ; clk        ; 0.278 ; 0.278 ; Rise       ; clk             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++--------------------------------------------------------------------------------------+
+; Clock to Output Times                                                                ;
++------------------------+------------+--------+--------+------------+-----------------+
+; Data Port              ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++------------------------+------------+--------+--------+------------+-----------------+
+; alu_result_debug[*]    ; clk        ; 16.029 ; 16.029 ; Rise       ; clk             ;
+;  alu_result_debug[0]   ; clk        ; 14.280 ; 14.280 ; Rise       ; clk             ;
+;  alu_result_debug[1]   ; clk        ; 15.337 ; 15.337 ; Rise       ; clk             ;
+;  alu_result_debug[2]   ; clk        ; 14.932 ; 14.932 ; Rise       ; clk             ;
+;  alu_result_debug[3]   ; clk        ; 14.543 ; 14.543 ; Rise       ; clk             ;
+;  alu_result_debug[4]   ; clk        ; 15.051 ; 15.051 ; Rise       ; clk             ;
+;  alu_result_debug[5]   ; clk        ; 14.408 ; 14.408 ; Rise       ; clk             ;
+;  alu_result_debug[6]   ; clk        ; 15.141 ; 15.141 ; Rise       ; clk             ;
+;  alu_result_debug[7]   ; clk        ; 15.022 ; 15.022 ; Rise       ; clk             ;
+;  alu_result_debug[8]   ; clk        ; 15.443 ; 15.443 ; Rise       ; clk             ;
+;  alu_result_debug[9]   ; clk        ; 14.944 ; 14.944 ; Rise       ; clk             ;
+;  alu_result_debug[10]  ; clk        ; 15.790 ; 15.790 ; Rise       ; clk             ;
+;  alu_result_debug[11]  ; clk        ; 15.673 ; 15.673 ; Rise       ; clk             ;
+;  alu_result_debug[12]  ; clk        ; 14.822 ; 14.822 ; Rise       ; clk             ;
+;  alu_result_debug[13]  ; clk        ; 15.219 ; 15.219 ; Rise       ; clk             ;
+;  alu_result_debug[14]  ; clk        ; 16.029 ; 16.029 ; Rise       ; clk             ;
+;  alu_result_debug[15]  ; clk        ; 15.323 ; 15.323 ; Rise       ; clk             ;
+; instruction_debug[*]   ; clk        ; 8.265  ; 8.265  ; Rise       ; clk             ;
+;  instruction_debug[0]  ; clk        ; 7.260  ; 7.260  ; Rise       ; clk             ;
+;  instruction_debug[1]  ; clk        ; 7.278  ; 7.278  ; Rise       ; clk             ;
+;  instruction_debug[2]  ; clk        ; 7.811  ; 7.811  ; Rise       ; clk             ;
+;  instruction_debug[3]  ; clk        ; 7.365  ; 7.365  ; Rise       ; clk             ;
+;  instruction_debug[4]  ; clk        ; 7.938  ; 7.938  ; Rise       ; clk             ;
+;  instruction_debug[5]  ; clk        ; 7.284  ; 7.284  ; Rise       ; clk             ;
+;  instruction_debug[6]  ; clk        ; 7.938  ; 7.938  ; Rise       ; clk             ;
+;  instruction_debug[8]  ; clk        ; 7.235  ; 7.235  ; Rise       ; clk             ;
+;  instruction_debug[9]  ; clk        ; 8.265  ; 8.265  ; Rise       ; clk             ;
+;  instruction_debug[10] ; clk        ; 7.351  ; 7.351  ; Rise       ; clk             ;
+;  instruction_debug[12] ; clk        ; 8.189  ; 8.189  ; Rise       ; clk             ;
+;  instruction_debug[13] ; clk        ; 7.304  ; 7.304  ; Rise       ; clk             ;
+;  instruction_debug[14] ; clk        ; 7.472  ; 7.472  ; Rise       ; clk             ;
+;  instruction_debug[15] ; clk        ; 8.145  ; 8.145  ; Rise       ; clk             ;
+; memory_data_debug[*]   ; clk        ; 7.496  ; 7.496  ; Rise       ; clk             ;
+;  memory_data_debug[0]  ; clk        ; 7.496  ; 7.496  ; Rise       ; clk             ;
+;  memory_data_debug[1]  ; clk        ; 6.962  ; 6.962  ; Rise       ; clk             ;
+;  memory_data_debug[2]  ; clk        ; 7.169  ; 7.169  ; Rise       ; clk             ;
+;  memory_data_debug[3]  ; clk        ; 7.153  ; 7.153  ; Rise       ; clk             ;
+;  memory_data_debug[4]  ; clk        ; 6.733  ; 6.733  ; Rise       ; clk             ;
+;  memory_data_debug[5]  ; clk        ; 7.006  ; 7.006  ; Rise       ; clk             ;
+;  memory_data_debug[6]  ; clk        ; 6.726  ; 6.726  ; Rise       ; clk             ;
+;  memory_data_debug[7]  ; clk        ; 7.021  ; 7.021  ; Rise       ; clk             ;
+;  memory_data_debug[8]  ; clk        ; 6.988  ; 6.988  ; Rise       ; clk             ;
+;  memory_data_debug[9]  ; clk        ; 7.008  ; 7.008  ; Rise       ; clk             ;
+;  memory_data_debug[10] ; clk        ; 7.058  ; 7.058  ; Rise       ; clk             ;
+;  memory_data_debug[11] ; clk        ; 7.239  ; 7.239  ; Rise       ; clk             ;
+;  memory_data_debug[12] ; clk        ; 6.985  ; 6.985  ; Rise       ; clk             ;
+;  memory_data_debug[13] ; clk        ; 6.707  ; 6.707  ; Rise       ; clk             ;
+;  memory_data_debug[14] ; clk        ; 6.955  ; 6.955  ; Rise       ; clk             ;
+;  memory_data_debug[15] ; clk        ; 7.297  ; 7.297  ; Rise       ; clk             ;
+; operand_a_debug[*]     ; clk        ; 12.725 ; 12.725 ; Rise       ; clk             ;
+;  operand_a_debug[0]    ; clk        ; 11.240 ; 11.240 ; Rise       ; clk             ;
+;  operand_a_debug[1]    ; clk        ; 11.688 ; 11.688 ; Rise       ; clk             ;
+;  operand_a_debug[2]    ; clk        ; 11.784 ; 11.784 ; Rise       ; clk             ;
+;  operand_a_debug[3]    ; clk        ; 12.338 ; 12.338 ; Rise       ; clk             ;
+;  operand_a_debug[4]    ; clk        ; 12.536 ; 12.536 ; Rise       ; clk             ;
+;  operand_a_debug[5]    ; clk        ; 11.964 ; 11.964 ; Rise       ; clk             ;
+;  operand_a_debug[6]    ; clk        ; 11.432 ; 11.432 ; Rise       ; clk             ;
+;  operand_a_debug[7]    ; clk        ; 12.599 ; 12.599 ; Rise       ; clk             ;
+;  operand_a_debug[8]    ; clk        ; 11.582 ; 11.582 ; Rise       ; clk             ;
+;  operand_a_debug[9]    ; clk        ; 12.725 ; 12.725 ; Rise       ; clk             ;
+;  operand_a_debug[10]   ; clk        ; 12.399 ; 12.399 ; Rise       ; clk             ;
+;  operand_a_debug[11]   ; clk        ; 11.386 ; 11.386 ; Rise       ; clk             ;
+;  operand_a_debug[12]   ; clk        ; 12.249 ; 12.249 ; Rise       ; clk             ;
+;  operand_a_debug[13]   ; clk        ; 12.570 ; 12.570 ; Rise       ; clk             ;
+;  operand_a_debug[14]   ; clk        ; 12.339 ; 12.339 ; Rise       ; clk             ;
+;  operand_a_debug[15]   ; clk        ; 12.302 ; 12.302 ; Rise       ; clk             ;
+; operand_b_debug[*]     ; clk        ; 12.114 ; 12.114 ; Rise       ; clk             ;
+;  operand_b_debug[0]    ; clk        ; 10.315 ; 10.315 ; Rise       ; clk             ;
+;  operand_b_debug[1]    ; clk        ; 10.030 ; 10.030 ; Rise       ; clk             ;
+;  operand_b_debug[2]    ; clk        ; 10.960 ; 10.960 ; Rise       ; clk             ;
+;  operand_b_debug[3]    ; clk        ; 10.410 ; 10.410 ; Rise       ; clk             ;
+;  operand_b_debug[4]    ; clk        ; 10.633 ; 10.633 ; Rise       ; clk             ;
+;  operand_b_debug[5]    ; clk        ; 11.876 ; 11.876 ; Rise       ; clk             ;
+;  operand_b_debug[6]    ; clk        ; 10.690 ; 10.690 ; Rise       ; clk             ;
+;  operand_b_debug[7]    ; clk        ; 10.983 ; 10.983 ; Rise       ; clk             ;
+;  operand_b_debug[8]    ; clk        ; 10.706 ; 10.706 ; Rise       ; clk             ;
+;  operand_b_debug[9]    ; clk        ; 11.791 ; 11.791 ; Rise       ; clk             ;
+;  operand_b_debug[10]   ; clk        ; 10.968 ; 10.968 ; Rise       ; clk             ;
+;  operand_b_debug[11]   ; clk        ; 11.431 ; 11.431 ; Rise       ; clk             ;
+;  operand_b_debug[12]   ; clk        ; 11.246 ; 11.246 ; Rise       ; clk             ;
+;  operand_b_debug[13]   ; clk        ; 11.252 ; 11.252 ; Rise       ; clk             ;
+;  operand_b_debug[14]   ; clk        ; 11.673 ; 11.673 ; Rise       ; clk             ;
+;  operand_b_debug[15]   ; clk        ; 12.114 ; 12.114 ; Rise       ; clk             ;
+; pc_debug[*]            ; clk        ; 7.474  ; 7.474  ; Rise       ; clk             ;
+;  pc_debug[0]           ; clk        ; 7.204  ; 7.204  ; Rise       ; clk             ;
+;  pc_debug[1]           ; clk        ; 6.955  ; 6.955  ; Rise       ; clk             ;
+;  pc_debug[2]           ; clk        ; 7.237  ; 7.237  ; Rise       ; clk             ;
+;  pc_debug[3]           ; clk        ; 6.952  ; 6.952  ; Rise       ; clk             ;
+;  pc_debug[4]           ; clk        ; 7.182  ; 7.182  ; Rise       ; clk             ;
+;  pc_debug[5]           ; clk        ; 7.474  ; 7.474  ; Rise       ; clk             ;
+;  pc_debug[6]           ; clk        ; 7.434  ; 7.434  ; Rise       ; clk             ;
+;  pc_debug[7]           ; clk        ; 7.256  ; 7.256  ; Rise       ; clk             ;
+;  pc_debug[8]           ; clk        ; 7.371  ; 7.371  ; Rise       ; clk             ;
+;  pc_debug[9]           ; clk        ; 6.961  ; 6.961  ; Rise       ; clk             ;
+;  pc_debug[10]          ; clk        ; 7.206  ; 7.206  ; Rise       ; clk             ;
+;  pc_debug[11]          ; clk        ; 7.459  ; 7.459  ; Rise       ; clk             ;
+;  pc_debug[12]          ; clk        ; 7.427  ; 7.427  ; Rise       ; clk             ;
+;  pc_debug[13]          ; clk        ; 7.196  ; 7.196  ; Rise       ; clk             ;
+;  pc_debug[14]          ; clk        ; 7.454  ; 7.454  ; Rise       ; clk             ;
+;  pc_debug[15]          ; clk        ; 6.994  ; 6.994  ; Rise       ; clk             ;
+; zero_debug             ; clk        ; 16.382 ; 16.382 ; Rise       ; clk             ;
++------------------------+------------+--------+--------+------------+-----------------+
+
+
++------------------------------------------------------------------------------------+
+; Minimum Clock to Output Times                                                      ;
++------------------------+------------+-------+-------+------------+-----------------+
+; Data Port              ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++------------------------+------------+-------+-------+------------+-----------------+
+; alu_result_debug[*]    ; clk        ; 4.457 ; 4.457 ; Rise       ; clk             ;
+;  alu_result_debug[0]   ; clk        ; 5.097 ; 5.097 ; Rise       ; clk             ;
+;  alu_result_debug[1]   ; clk        ; 5.365 ; 5.365 ; Rise       ; clk             ;
+;  alu_result_debug[2]   ; clk        ; 4.984 ; 4.984 ; Rise       ; clk             ;
+;  alu_result_debug[3]   ; clk        ; 4.815 ; 4.815 ; Rise       ; clk             ;
+;  alu_result_debug[4]   ; clk        ; 4.812 ; 4.812 ; Rise       ; clk             ;
+;  alu_result_debug[5]   ; clk        ; 4.559 ; 4.559 ; Rise       ; clk             ;
+;  alu_result_debug[6]   ; clk        ; 5.318 ; 5.318 ; Rise       ; clk             ;
+;  alu_result_debug[7]   ; clk        ; 5.329 ; 5.329 ; Rise       ; clk             ;
+;  alu_result_debug[8]   ; clk        ; 5.090 ; 5.090 ; Rise       ; clk             ;
+;  alu_result_debug[9]   ; clk        ; 4.457 ; 4.457 ; Rise       ; clk             ;
+;  alu_result_debug[10]  ; clk        ; 5.267 ; 5.267 ; Rise       ; clk             ;
+;  alu_result_debug[11]  ; clk        ; 5.203 ; 5.203 ; Rise       ; clk             ;
+;  alu_result_debug[12]  ; clk        ; 4.993 ; 4.993 ; Rise       ; clk             ;
+;  alu_result_debug[13]  ; clk        ; 4.940 ; 4.940 ; Rise       ; clk             ;
+;  alu_result_debug[14]  ; clk        ; 5.449 ; 5.449 ; Rise       ; clk             ;
+;  alu_result_debug[15]  ; clk        ; 5.166 ; 5.166 ; Rise       ; clk             ;
+; instruction_debug[*]   ; clk        ; 4.020 ; 4.020 ; Rise       ; clk             ;
+;  instruction_debug[0]  ; clk        ; 4.057 ; 4.057 ; Rise       ; clk             ;
+;  instruction_debug[1]  ; clk        ; 4.070 ; 4.070 ; Rise       ; clk             ;
+;  instruction_debug[2]  ; clk        ; 4.320 ; 4.320 ; Rise       ; clk             ;
+;  instruction_debug[3]  ; clk        ; 4.127 ; 4.127 ; Rise       ; clk             ;
+;  instruction_debug[4]  ; clk        ; 4.371 ; 4.371 ; Rise       ; clk             ;
+;  instruction_debug[5]  ; clk        ; 4.084 ; 4.084 ; Rise       ; clk             ;
+;  instruction_debug[6]  ; clk        ; 4.371 ; 4.371 ; Rise       ; clk             ;
+;  instruction_debug[8]  ; clk        ; 4.020 ; 4.020 ; Rise       ; clk             ;
+;  instruction_debug[9]  ; clk        ; 4.586 ; 4.586 ; Rise       ; clk             ;
+;  instruction_debug[10] ; clk        ; 4.095 ; 4.095 ; Rise       ; clk             ;
+;  instruction_debug[12] ; clk        ; 4.434 ; 4.434 ; Rise       ; clk             ;
+;  instruction_debug[13] ; clk        ; 4.083 ; 4.083 ; Rise       ; clk             ;
+;  instruction_debug[14] ; clk        ; 4.113 ; 4.113 ; Rise       ; clk             ;
+;  instruction_debug[15] ; clk        ; 4.504 ; 4.504 ; Rise       ; clk             ;
+; memory_data_debug[*]   ; clk        ; 3.746 ; 3.746 ; Rise       ; clk             ;
+;  memory_data_debug[0]  ; clk        ; 4.175 ; 4.175 ; Rise       ; clk             ;
+;  memory_data_debug[1]  ; clk        ; 3.929 ; 3.929 ; Rise       ; clk             ;
+;  memory_data_debug[2]  ; clk        ; 3.999 ; 3.999 ; Rise       ; clk             ;
+;  memory_data_debug[3]  ; clk        ; 3.991 ; 3.991 ; Rise       ; clk             ;
+;  memory_data_debug[4]  ; clk        ; 3.753 ; 3.753 ; Rise       ; clk             ;
+;  memory_data_debug[5]  ; clk        ; 3.875 ; 3.875 ; Rise       ; clk             ;
+;  memory_data_debug[6]  ; clk        ; 3.763 ; 3.763 ; Rise       ; clk             ;
+;  memory_data_debug[7]  ; clk        ; 3.879 ; 3.879 ; Rise       ; clk             ;
+;  memory_data_debug[8]  ; clk        ; 3.868 ; 3.868 ; Rise       ; clk             ;
+;  memory_data_debug[9]  ; clk        ; 3.873 ; 3.873 ; Rise       ; clk             ;
+;  memory_data_debug[10] ; clk        ; 3.923 ; 3.923 ; Rise       ; clk             ;
+;  memory_data_debug[11] ; clk        ; 3.975 ; 3.975 ; Rise       ; clk             ;
+;  memory_data_debug[12] ; clk        ; 3.940 ; 3.940 ; Rise       ; clk             ;
+;  memory_data_debug[13] ; clk        ; 3.746 ; 3.746 ; Rise       ; clk             ;
+;  memory_data_debug[14] ; clk        ; 3.907 ; 3.907 ; Rise       ; clk             ;
+;  memory_data_debug[15] ; clk        ; 4.008 ; 4.008 ; Rise       ; clk             ;
+; operand_a_debug[*]     ; clk        ; 4.354 ; 4.354 ; Rise       ; clk             ;
+;  operand_a_debug[0]    ; clk        ; 4.431 ; 4.431 ; Rise       ; clk             ;
+;  operand_a_debug[1]    ; clk        ; 4.635 ; 4.635 ; Rise       ; clk             ;
+;  operand_a_debug[2]    ; clk        ; 4.765 ; 4.765 ; Rise       ; clk             ;
+;  operand_a_debug[3]    ; clk        ; 4.747 ; 4.747 ; Rise       ; clk             ;
+;  operand_a_debug[4]    ; clk        ; 4.764 ; 4.764 ; Rise       ; clk             ;
+;  operand_a_debug[5]    ; clk        ; 4.696 ; 4.696 ; Rise       ; clk             ;
+;  operand_a_debug[6]    ; clk        ; 4.354 ; 4.354 ; Rise       ; clk             ;
+;  operand_a_debug[7]    ; clk        ; 5.215 ; 5.215 ; Rise       ; clk             ;
+;  operand_a_debug[8]    ; clk        ; 4.572 ; 4.572 ; Rise       ; clk             ;
+;  operand_a_debug[9]    ; clk        ; 4.787 ; 4.787 ; Rise       ; clk             ;
+;  operand_a_debug[10]   ; clk        ; 4.937 ; 4.937 ; Rise       ; clk             ;
+;  operand_a_debug[11]   ; clk        ; 4.536 ; 4.536 ; Rise       ; clk             ;
+;  operand_a_debug[12]   ; clk        ; 5.023 ; 5.023 ; Rise       ; clk             ;
+;  operand_a_debug[13]   ; clk        ; 5.041 ; 5.041 ; Rise       ; clk             ;
+;  operand_a_debug[14]   ; clk        ; 4.931 ; 4.931 ; Rise       ; clk             ;
+;  operand_a_debug[15]   ; clk        ; 5.138 ; 5.138 ; Rise       ; clk             ;
+; operand_b_debug[*]     ; clk        ; 4.230 ; 4.230 ; Rise       ; clk             ;
+;  operand_b_debug[0]    ; clk        ; 4.423 ; 4.423 ; Rise       ; clk             ;
+;  operand_b_debug[1]    ; clk        ; 4.230 ; 4.230 ; Rise       ; clk             ;
+;  operand_b_debug[2]    ; clk        ; 4.870 ; 4.870 ; Rise       ; clk             ;
+;  operand_b_debug[3]    ; clk        ; 4.475 ; 4.475 ; Rise       ; clk             ;
+;  operand_b_debug[4]    ; clk        ; 4.580 ; 4.580 ; Rise       ; clk             ;
+;  operand_b_debug[5]    ; clk        ; 4.716 ; 4.716 ; Rise       ; clk             ;
+;  operand_b_debug[6]    ; clk        ; 4.439 ; 4.439 ; Rise       ; clk             ;
+;  operand_b_debug[7]    ; clk        ; 4.515 ; 4.515 ; Rise       ; clk             ;
+;  operand_b_debug[8]    ; clk        ; 4.542 ; 4.542 ; Rise       ; clk             ;
+;  operand_b_debug[9]    ; clk        ; 4.813 ; 4.813 ; Rise       ; clk             ;
+;  operand_b_debug[10]   ; clk        ; 4.476 ; 4.476 ; Rise       ; clk             ;
+;  operand_b_debug[11]   ; clk        ; 4.406 ; 4.406 ; Rise       ; clk             ;
+;  operand_b_debug[12]   ; clk        ; 4.424 ; 4.424 ; Rise       ; clk             ;
+;  operand_b_debug[13]   ; clk        ; 4.529 ; 4.529 ; Rise       ; clk             ;
+;  operand_b_debug[14]   ; clk        ; 4.539 ; 4.539 ; Rise       ; clk             ;
+;  operand_b_debug[15]   ; clk        ; 4.643 ; 4.643 ; Rise       ; clk             ;
+; pc_debug[*]            ; clk        ; 3.913 ; 3.913 ; Rise       ; clk             ;
+;  pc_debug[0]           ; clk        ; 4.045 ; 4.045 ; Rise       ; clk             ;
+;  pc_debug[1]           ; clk        ; 3.917 ; 3.917 ; Rise       ; clk             ;
+;  pc_debug[2]           ; clk        ; 4.072 ; 4.072 ; Rise       ; clk             ;
+;  pc_debug[3]           ; clk        ; 3.913 ; 3.913 ; Rise       ; clk             ;
+;  pc_debug[4]           ; clk        ; 4.016 ; 4.016 ; Rise       ; clk             ;
+;  pc_debug[5]           ; clk        ; 4.119 ; 4.119 ; Rise       ; clk             ;
+;  pc_debug[6]           ; clk        ; 4.093 ; 4.093 ; Rise       ; clk             ;
+;  pc_debug[7]           ; clk        ; 4.065 ; 4.065 ; Rise       ; clk             ;
+;  pc_debug[8]           ; clk        ; 4.133 ; 4.133 ; Rise       ; clk             ;
+;  pc_debug[9]           ; clk        ; 3.927 ; 3.927 ; Rise       ; clk             ;
+;  pc_debug[10]          ; clk        ; 4.038 ; 4.038 ; Rise       ; clk             ;
+;  pc_debug[11]          ; clk        ; 4.090 ; 4.090 ; Rise       ; clk             ;
+;  pc_debug[12]          ; clk        ; 4.133 ; 4.133 ; Rise       ; clk             ;
+;  pc_debug[13]          ; clk        ; 4.031 ; 4.031 ; Rise       ; clk             ;
+;  pc_debug[14]          ; clk        ; 4.144 ; 4.144 ; Rise       ; clk             ;
+;  pc_debug[15]          ; clk        ; 3.946 ; 3.946 ; Rise       ; clk             ;
+; zero_debug             ; clk        ; 5.334 ; 5.334 ; Rise       ; clk             ;
++------------------------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 3609498  ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; clk        ; clk      ; 3609498  ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 1     ; 1    ;
+; Unconstrained Input Port Paths  ; 165   ; 165  ;
+; Unconstrained Output Ports      ; 95    ; 95   ;
+; Unconstrained Output Port Paths ; 2011  ; 2011 ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit TimeQuest Timing Analyzer
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Sun Dec 13 14:21:14 2026
+Info: Command: quartus_sta processador -c processador
+Info: qsta_default_script.tcl version: #1
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+Critical Warning (332012): Synopsys Design Constraints File file not found: 'processador.sdc'. A Synopsys Design Constraints File is required by the TimeQuest Timing Analyzer to get proper timing constraints. Without it, the Compiler will not properly optimize the design.
+Info (332142): No user constrained base clocks found in the design. Calling "derive_clocks -period 1.0"
+Info (332105): Deriving Clocks
+    Info (332105): create_clock -period 1.000 -name clk clk
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow Model
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -11.106
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):   -11.106     -7351.355 clk 
+Info (332146): Worst-case hold slack is 0.531
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.531         0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -1.380
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.380     -1206.380 clk 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info: Analyzing Fast Model
+Critical Warning (332148): Timing requirements not met
+Info (332146): Worst-case setup slack is -4.387
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -4.387     -2721.588 clk 
+Info (332146): Worst-case hold slack is 0.243
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.243         0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -1.380
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -1.380     -1206.380 clk 
+Info (332001): The selected device family is not supported by the report_metastability command.
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus II 64-Bit TimeQuest Timing Analyzer was successful. 0 errors, 4 warnings
+    Info: Peak virtual memory: 4566 megabytes
+    Info: Processing ended: Sun Dec 13 14:21:15 2026
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:01
+
+

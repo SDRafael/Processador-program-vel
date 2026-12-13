@@ -1,0 +1,246 @@
+Simulator report for processador
+Sun Dec 06 19:18:35 2026
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Simulator Summary
+  3. Simulator Settings
+  4. Simulation Waveforms
+  5. |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ALTSYNCRAM
+  6. Coverage Summary
+  7. Complete 1/0-Value Coverage
+  8. Missing 1-Value Coverage
+  9. Missing 0-Value Coverage
+ 10. Simulator INI Usage
+ 11. Simulator Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------+
+; Simulator Summary                          ;
++-----------------------------+--------------+
+; Type                        ; Value        ;
++-----------------------------+--------------+
+; Simulation Start Time       ; 0 ps         ;
+; Simulation End Time         ; 180.0 ns     ;
+; Simulation Netlist Size     ; 40 nodes     ;
+; Simulation Coverage         ;       7.50 % ;
+; Total Number of Transitions ; 12           ;
+; Simulation Breakpoints      ; 0            ;
+; Family                      ; Cyclone II   ;
++-----------------------------+--------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Simulator Settings                                                                                                                                                     ;
++--------------------------------------------------------------------------------------------+-----------------------------------------------------------+---------------+
+; Option                                                                                     ; Setting                                                   ; Default Value ;
++--------------------------------------------------------------------------------------------+-----------------------------------------------------------+---------------+
+; Simulation mode                                                                            ; Functional                                                ; Timing        ;
+; Start time                                                                                 ; 0 ns                                                      ; 0 ns          ;
+; Simulation results format                                                                  ; VWF                                                       ;               ;
+; Vector input source                                                                        ; C:/Users/Rafae/OneDrive/Desktop/Processador/Waveform7.vwf ;               ;
+; Add pins automatically to simulation output waveforms                                      ; On                                                        ; On            ;
+; Check outputs                                                                              ; Off                                                       ; Off           ;
+; Report simulation coverage                                                                 ; On                                                        ; On            ;
+; Display complete 1/0 value coverage report                                                 ; On                                                        ; On            ;
+; Display missing 1-value coverage report                                                    ; On                                                        ; On            ;
+; Display missing 0-value coverage report                                                    ; On                                                        ; On            ;
+; Detect setup and hold time violations                                                      ; Off                                                       ; Off           ;
+; Detect glitches                                                                            ; Off                                                       ; Off           ;
+; Disable timing delays in Timing Simulation                                                 ; Off                                                       ; Off           ;
+; Generate Signal Activity File                                                              ; Off                                                       ; Off           ;
+; Generate VCD File for PowerPlay Power Analyzer                                             ; Off                                                       ; Off           ;
+; Group bus channels in simulation results                                                   ; Off                                                       ; Off           ;
+; Preserve fewer signal transitions to reduce memory requirements                            ; On                                                        ; On            ;
+; Trigger vector comparison with the specified mode                                          ; INPUT_EDGE                                                ; INPUT_EDGE    ;
+; Disable setup and hold time violations detection in input registers of bi-directional pins ; Off                                                       ; Off           ;
+; Overwrite Waveform Inputs With Simulation Outputs                                          ; Off                                                       ;               ;
+; Perform Glitch Filtering in Timing Simulation                                              ; Auto                                                      ; Auto          ;
++--------------------------------------------------------------------------------------------+-----------------------------------------------------------+---------------+
+
+
++----------------------+
+; Simulation Waveforms ;
++----------------------+
+Waveform report data cannot be output to ASCII.
+Please use Quartus II 64-Bit to view the waveform report data.
+
+
++------------------------------------------------------------------------------+
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ALTSYNCRAM ;
++------------------------------------------------------------------------------+
+Please refer to fitter text-based report (*.fit.rpt) to view logical memory report content in ASCII.
+
+
++--------------------------------------------------------------------+
+; Coverage Summary                                                   ;
++-----------------------------------------------------+--------------+
+; Type                                                ; Value        ;
++-----------------------------------------------------+--------------+
+; Total coverage as a percentage                      ;       7.50 % ;
+; Total nodes checked                                 ; 40           ;
+; Total output ports checked                          ; 40           ;
+; Total output ports with complete 1/0-value coverage ; 3            ;
+; Total output ports with no 1/0-value coverage       ; 37           ;
+; Total output ports with no 1-value coverage         ; 37           ;
+; Total output ports with no 0-value coverage         ; 37           ;
++-----------------------------------------------------+--------------+
+
+
+The following table displays output ports that toggle between 1 and 0 during simulation.
++------------------------------------------------------------------------------------+
+; Complete 1/0-Value Coverage                                                        ;
++--------------------------------+--------------------------------+------------------+
+; Node Name                      ; Output Port Name               ; Output Port Type ;
++--------------------------------+--------------------------------+------------------+
+; |instruction_memory|address[0] ; |instruction_memory|address[0] ; out              ;
+; |instruction_memory|address[1] ; |instruction_memory|address[1] ; out              ;
+; |instruction_memory|address[2] ; |instruction_memory|address[2] ; out              ;
++--------------------------------+--------------------------------+------------------+
+
+
+The following table displays output ports that do not toggle to 1 during simulation.
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Missing 1-Value Coverage                                                                                                                                                       ;
++---------------------------------------------------------------------------------+---------------------------------------------------------------------------+------------------+
+; Node Name                                                                       ; Output Port Name                                                          ; Output Port Type ;
++---------------------------------------------------------------------------------+---------------------------------------------------------------------------+------------------+
+; |instruction_memory|address[3]                                                  ; |instruction_memory|address[3]                                            ; out              ;
+; |instruction_memory|address[4]                                                  ; |instruction_memory|address[4]                                            ; out              ;
+; |instruction_memory|address[5]                                                  ; |instruction_memory|address[5]                                            ; out              ;
+; |instruction_memory|address[6]                                                  ; |instruction_memory|address[6]                                            ; out              ;
+; |instruction_memory|address[7]                                                  ; |instruction_memory|address[7]                                            ; out              ;
+; |instruction_memory|instruction[0]                                              ; |instruction_memory|instruction[0]                                        ; pin_out          ;
+; |instruction_memory|instruction[1]                                              ; |instruction_memory|instruction[1]                                        ; pin_out          ;
+; |instruction_memory|instruction[2]                                              ; |instruction_memory|instruction[2]                                        ; pin_out          ;
+; |instruction_memory|instruction[3]                                              ; |instruction_memory|instruction[3]                                        ; pin_out          ;
+; |instruction_memory|instruction[4]                                              ; |instruction_memory|instruction[4]                                        ; pin_out          ;
+; |instruction_memory|instruction[5]                                              ; |instruction_memory|instruction[5]                                        ; pin_out          ;
+; |instruction_memory|instruction[6]                                              ; |instruction_memory|instruction[6]                                        ; pin_out          ;
+; |instruction_memory|instruction[7]                                              ; |instruction_memory|instruction[7]                                        ; pin_out          ;
+; |instruction_memory|instruction[8]                                              ; |instruction_memory|instruction[8]                                        ; pin_out          ;
+; |instruction_memory|instruction[9]                                              ; |instruction_memory|instruction[9]                                        ; pin_out          ;
+; |instruction_memory|instruction[10]                                             ; |instruction_memory|instruction[10]                                       ; pin_out          ;
+; |instruction_memory|instruction[11]                                             ; |instruction_memory|instruction[11]                                       ; pin_out          ;
+; |instruction_memory|instruction[12]                                             ; |instruction_memory|instruction[12]                                       ; pin_out          ;
+; |instruction_memory|instruction[13]                                             ; |instruction_memory|instruction[13]                                       ; pin_out          ;
+; |instruction_memory|instruction[14]                                             ; |instruction_memory|instruction[14]                                       ; pin_out          ;
+; |instruction_memory|instruction[15]                                             ; |instruction_memory|instruction[15]                                       ; pin_out          ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a0  ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[0]  ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a1  ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[1]  ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a2  ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[2]  ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a3  ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[3]  ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a4  ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[4]  ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a5  ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[5]  ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a6  ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[6]  ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a7  ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[7]  ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a8  ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[8]  ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a9  ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[9]  ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a10 ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[10] ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a11 ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[11] ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a12 ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[12] ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a13 ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[13] ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a14 ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[14] ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a15 ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[15] ; portadataout0    ;
++---------------------------------------------------------------------------------+---------------------------------------------------------------------------+------------------+
+
+
+The following table displays output ports that do not toggle to 0 during simulation.
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Missing 0-Value Coverage                                                                                                                                                       ;
++---------------------------------------------------------------------------------+---------------------------------------------------------------------------+------------------+
+; Node Name                                                                       ; Output Port Name                                                          ; Output Port Type ;
++---------------------------------------------------------------------------------+---------------------------------------------------------------------------+------------------+
+; |instruction_memory|address[3]                                                  ; |instruction_memory|address[3]                                            ; out              ;
+; |instruction_memory|address[4]                                                  ; |instruction_memory|address[4]                                            ; out              ;
+; |instruction_memory|address[5]                                                  ; |instruction_memory|address[5]                                            ; out              ;
+; |instruction_memory|address[6]                                                  ; |instruction_memory|address[6]                                            ; out              ;
+; |instruction_memory|address[7]                                                  ; |instruction_memory|address[7]                                            ; out              ;
+; |instruction_memory|instruction[0]                                              ; |instruction_memory|instruction[0]                                        ; pin_out          ;
+; |instruction_memory|instruction[1]                                              ; |instruction_memory|instruction[1]                                        ; pin_out          ;
+; |instruction_memory|instruction[2]                                              ; |instruction_memory|instruction[2]                                        ; pin_out          ;
+; |instruction_memory|instruction[3]                                              ; |instruction_memory|instruction[3]                                        ; pin_out          ;
+; |instruction_memory|instruction[4]                                              ; |instruction_memory|instruction[4]                                        ; pin_out          ;
+; |instruction_memory|instruction[5]                                              ; |instruction_memory|instruction[5]                                        ; pin_out          ;
+; |instruction_memory|instruction[6]                                              ; |instruction_memory|instruction[6]                                        ; pin_out          ;
+; |instruction_memory|instruction[7]                                              ; |instruction_memory|instruction[7]                                        ; pin_out          ;
+; |instruction_memory|instruction[8]                                              ; |instruction_memory|instruction[8]                                        ; pin_out          ;
+; |instruction_memory|instruction[9]                                              ; |instruction_memory|instruction[9]                                        ; pin_out          ;
+; |instruction_memory|instruction[10]                                             ; |instruction_memory|instruction[10]                                       ; pin_out          ;
+; |instruction_memory|instruction[11]                                             ; |instruction_memory|instruction[11]                                       ; pin_out          ;
+; |instruction_memory|instruction[12]                                             ; |instruction_memory|instruction[12]                                       ; pin_out          ;
+; |instruction_memory|instruction[13]                                             ; |instruction_memory|instruction[13]                                       ; pin_out          ;
+; |instruction_memory|instruction[14]                                             ; |instruction_memory|instruction[14]                                       ; pin_out          ;
+; |instruction_memory|instruction[15]                                             ; |instruction_memory|instruction[15]                                       ; pin_out          ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a0  ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[0]  ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a1  ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[1]  ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a2  ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[2]  ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a3  ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[3]  ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a4  ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[4]  ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a5  ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[5]  ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a6  ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[6]  ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a7  ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[7]  ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a8  ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[8]  ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a9  ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[9]  ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a10 ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[10] ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a11 ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[11] ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a12 ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[12] ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a13 ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[13] ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a14 ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[14] ; portadataout0    ;
+; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|ram_block1a15 ; |instruction_memory|altsyncram:ROM|altsyncram_cmn3:auto_generated|q_a[15] ; portadataout0    ;
++---------------------------------------------------------------------------------+---------------------------------------------------------------------------+------------------+
+
+
++---------------------+
+; Simulator INI Usage ;
++--------+------------+
+; Option ; Usage      ;
++--------+------------+
+
+
++--------------------+
+; Simulator Messages ;
++--------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit Simulator
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Sun Dec 06 19:18:35 2026
+Info: Command: quartus_sim --simulation_results_format=VWF processador -c processador
+Info (324025): Using vector source file "C:/Users/Rafae/OneDrive/Desktop/Processador/Waveform7.vwf"
+Info (310003): Option to preserve fewer signal transitions to reduce memory requirements is enabled
+    Info (310004): Simulation has been partitioned into sub-simulations according to the maximum transition count determined by the engine. Transitions from memory will be flushed out to disk at the end of each sub-simulation to reduce memory requirements.
+Info (310002): Simulation partitioned into 1 sub-simulations
+Info (328053): Simulation coverage is       7.50 %
+Info (328052): Number of transitions in simulation is 12
+Info (324045): Vector file processador.sim.vwf is saved in VWF text format. You can compress it into CVWF format in order to reduce file size. For more details please refer to the Quartus II Help.
+Info: Quartus II 64-Bit Simulator was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 4446 megabytes
+    Info: Processing ended: Sun Dec 06 19:18:35 2026
+    Info: Elapsed time: 00:00:00
+    Info: Total CPU time (on all processors): 00:00:00
+
+
