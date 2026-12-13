@@ -384,11 +384,7 @@ As demais posições da RAM não são inicializadas pelo projeto e podem aparece
 
 ## 7. Simulação e validação
 
-### 7.1 ModelSim
-
-O processador foi simulado em RTL no ModelSim-Altera. O testbench aplica clock e reset, e os sinais de depuração são acompanhados em waveform. 
-
-### 7.2 Quartus — simulação funcional
+### 7.1 Quartus — simulação funcional
 
 O programa integrado foi executado em simulação funcional no ambiente de simulação do Quartus. O waveform mostrou:
 
@@ -402,9 +398,9 @@ O programa integrado foi executado em simulação funcional no ambiente de simul
 
 ![Waveform da simulação funcional no Quartus](docs/images/waveform-quartus-integracao.png)
 
+### 7.2 ModelSim
 
-
-## 8. Compilação e ferramentas
+O processador foi simulado em RTL no ModelSim-Altera. O testbench aplica clock e reset, e os sinais de depuração são acompanhados em waveform. 
 
 O projeto foi compilado no Quartus II para o dispositivo Altera Cyclone II. A implementação também foi simulada com ModelSim-Altera.
 
